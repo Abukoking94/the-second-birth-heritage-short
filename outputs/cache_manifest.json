@@ -1,0 +1,302 @@
+{
+  "01_script:storyboard_audit": {
+    "input_hash": "15eaefb0dfe09712",
+    "output_path": "outputs/script_audit.json",
+    "updated_at": "2026-11-25T23:23:49.926938+00:00",
+    "metadata": {}
+  },
+  "02_narration:shot_01": {
+    "input_hash": "84174db8506bf188",
+    "output_path": "outputs/narration/shot_01.wav",
+    "updated_at": "2026-11-25T23:23:54.355494+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "audio_duration_sec": 8.01
+    }
+  },
+  "02_narration:shot_02": {
+    "input_hash": "c6779de2f7bcfa74",
+    "output_path": "outputs/narration/shot_02.wav",
+    "updated_at": "2026-11-25T23:24:14.671762+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "audio_duration_sec": 7.84
+    }
+  },
+  "02_narration:shot_03": {
+    "input_hash": "4b94e041636ba971",
+    "output_path": "outputs/narration/shot_03.wav",
+    "updated_at": "2026-11-25T23:24:23.194816+00:00",
+    "metadata": {
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 10.45
+    }
+  },
+  "02_narration:shot_04": {
+    "input_hash": "3a38d9c2af5b683c",
+    "output_path": "outputs/narration/shot_04.wav",
+    "updated_at": "2026-11-25T23:24:32.118664+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "audio_duration_sec": 10.6
+    }
+  },
+  "02_narration:shot_05": {
+    "input_hash": "6a61ea4517a10c80",
+    "output_path": "outputs/narration/shot_05.wav",
+    "updated_at": "2026-11-25T23:24:53.336949+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "audio_duration_sec": 9.78
+    }
+  },
+  "02_narration:shot_06": {
+    "input_hash": "2699f6393b6810fd",
+    "output_path": "outputs/narration/shot_06.wav",
+    "updated_at": "2026-11-25T23:24:58.595493+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "audio_duration_sec": 6.91
+    }
+  },
+  "02_narration:shot_07": {
+    "input_hash": "bbb76bf0b41cb7df",
+    "output_path": "outputs/narration/shot_07.wav",
+    "updated_at": "2026-11-25T23:25:06.860030+00:00",
+    "metadata": {
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 10.41
+    }
+  },
+  "02_narration:shot_08": {
+    "input_hash": "1f6b22c4c8fcd951",
+    "output_path": "outputs/narration/shot_08.wav",
+    "updated_at": "2026-11-25T23:25:29.898427+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "audio_duration_sec": 10.56
+    }
+  },
+  "02_narration:shot_09": {
+    "input_hash": "5bfdda961eeb2117",
+    "output_path": "outputs/narration/shot_09.wav",
+    "updated_at": "2026-11-25T23:25:36.223442+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "audio_duration_sec": 9.38
+    }
+  },
+  "02_narration:shot_10": {
+    "input_hash": "098c23de49bdf564",
+    "output_path": "outputs/narration/shot_10.wav",
+    "updated_at": "2026-11-25T23:25:40.903144+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "audio_duration_sec": 5.66
+    }
+  },
+  "05_music:score_v2_ambassel_masinko_begena_seed_404": {
+    "input_hash": "fb00abb7e6b927aa",
+    "output_path": "outputs/music/candidate_404.wav",
+    "updated_at": "2026-11-25T23:25:52.375722+00:00",
+    "metadata": {}
+  },
+  "05_music:score_v2_ambassel_masinko_begena_seed_505": {
+    "input_hash": "6a064bc9c1c347c7",
+    "output_path": "outputs/music/candidate_505.wav",
+    "updated_at": "2026-11-25T23:26:02.257129+00:00",
+    "metadata": {}
+  },
+  "05_music:score_v2_ambassel_masinko_begena_seed_606": {
+    "input_hash": "3c5c0b949a0e6a7e",
+    "output_path": "outputs/music/candidate_606.wav",
+    "updated_at": "2026-11-25T23:26:13.529993+00:00",
+    "metadata": {}
+  },
+  "03_keyframes:character_sheet": {
+    "input_hash": "e442e1ed948271d8",
+    "output_path": "outputs/refs/character_sheet.png",
+    "updated_at": "2026-11-25T23:26:31.110432+00:00",
+    "metadata": {}
+  },
+  "03_keyframes:shot_01": {
+    "input_hash": "c85fba31ea1cbe78",
+    "output_path": "outputs/keyframes/shot_01.png",
+    "updated_at": "2026-11-25T23:26:42.941319+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2101
+    }
+  },
+  "03_keyframes:shot_02": {
+    "input_hash": "c323e34eff73cdb5",
+    "output_path": "outputs/keyframes/shot_02.png",
+    "updated_at": "2026-11-25T23:26:58.236087+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2102
+    }
+  },
+  "03_keyframes:shot_03": {
+    "input_hash": "fb94f127caecf927",
+    "output_path": "outputs/keyframes/shot_03.png",
+    "updated_at": "2026-11-25T23:27:19.617227+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2103
+    }
+  },
+  "03_keyframes:shot_04": {
+    "input_hash": "7ee76f1073127e86",
+    "output_path": "outputs/keyframes/shot_04.png",
+    "updated_at": "2026-11-25T23:27:31.596908+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2104
+    }
+  },
+  "03_keyframes:shot_05": {
+    "input_hash": "2fe26dffe10bf4ad",
+    "output_path": "outputs/keyframes/shot_05.png",
+    "updated_at": "2026-11-25T23:27:41.512812+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2105
+    }
+  },
+  "03_keyframes:shot_06": {
+    "input_hash": "2ddc72a889627522",
+    "output_path": "outputs/keyframes/shot_06.png",
+    "updated_at": "2026-11-25T23:27:52.601104+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2106
+    }
+  },
+  "03_keyframes:shot_07": {
+    "input_hash": "cfe85879ad1e8eca",
+    "output_path": "outputs/keyframes/shot_07.png",
+    "updated_at": "2026-11-25T23:28:04.450835+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2107
+    }
+  },
+  "03_keyframes:shot_08": {
+    "input_hash": "06c34d623e8efa43",
+    "output_path": "outputs/keyframes/shot_08.png",
+    "updated_at": "2026-11-25T23:28:15.975048+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2108
+    }
+  },
+  "03_keyframes:shot_09": {
+    "input_hash": "805678ca92627e5f",
+    "output_path": "outputs/keyframes/shot_09.png",
+    "updated_at": "2026-11-25T23:31:28.109606+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2119
+    }
+  },
+  "03_keyframes:shot_10": {
+    "input_hash": "80eef57b9067849a",
+    "output_path": "outputs/keyframes/shot_10.png",
+    "updated_at": "2026-11-25T23:31:37.419101+00:00",
+    "metadata": {
+      "model": "@cf/black-forest-labs/flux-2-klein-4b",
+      "seed": 2120
+    }
+  },
+  "04_shots:shot_01": {
+    "input_hash": "4d7b132a8c11fc76",
+    "output_path": "outputs/shots/shot_01.mp4",
+    "updated_at": "2026-11-25T23:28:55.856042+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  },
+  "04_shots:shot_02": {
+    "input_hash": "25d92434ac2fcbb5",
+    "output_path": "outputs/shots/shot_02.mp4",
+    "updated_at": "2026-11-25T23:28:57.279574+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  },
+  "04_shots:shot_03": {
+    "input_hash": "240515d0199ee03e",
+    "output_path": "outputs/shots/shot_03.mp4",
+    "updated_at": "2026-11-25T23:28:58.952509+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 8.0
+    }
+  },
+  "04_shots:shot_04": {
+    "input_hash": "599ae212304d61b0",
+    "output_path": "outputs/shots/shot_04.mp4",
+    "updated_at": "2026-11-25T23:29:00.312445+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  },
+  "04_shots:shot_05": {
+    "input_hash": "4354010288a37bb9",
+    "output_path": "outputs/shots/shot_05.mp4",
+    "updated_at": "2026-11-25T23:29:01.654160+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 9.0
+    }
+  },
+  "04_shots:shot_06": {
+    "input_hash": "6f89612deb564af5",
+    "output_path": "outputs/shots/shot_06.mp4",
+    "updated_at": "2026-11-25T23:29:04.326437+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  },
+  "04_shots:shot_07": {
+    "input_hash": "26a1095779559fdd",
+    "output_path": "outputs/shots/shot_07.mp4",
+    "updated_at": "2026-11-25T23:29:05.569402+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  },
+  "04_shots:shot_08": {
+    "input_hash": "bbb2389c0a7a6b11",
+    "output_path": "outputs/shots/shot_08.mp4",
+    "updated_at": "2026-11-25T23:29:06.913294+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 8.0
+    }
+  },
+  "04_shots:shot_09": {
+    "input_hash": "65a7aeee61ff5d5a",
+    "output_path": "outputs/shots/shot_09.mp4",
+    "updated_at": "2026-11-25T23:31:38.846220+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 8.0
+    }
+  },
+  "04_shots:shot_10": {
+    "input_hash": "cfecf3dfd56f7a6d",
+    "output_path": "outputs/shots/shot_10.mp4",
+    "updated_at": "2026-11-25T23:31:40.240218+00:00",
+    "metadata": {
+      "model": "ffmpeg-zoompan-ken-burns",
+      "duration_sec": 7.5
+    }
+  }
+}
