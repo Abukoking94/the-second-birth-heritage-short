@@ -158,9 +158,9 @@
   "03_keyframes:shot_05": {
     "input_hash": "07c481c3d5b58e90",
     "output_path": "outputs/keyframes/shot_05.png",
-    "updated_at": "2026-11-26T00:12:50.877598+00:00",
+    "updated_at": "2026-11-26T00:18:36.562037+00:00",
     "metadata": {
-      "model": "local-pil-fallback",
+      "model": "@cf/black-forest-labs/flux-1-schnell",
       "seed": 7105
     }
   },
@@ -246,9 +246,9 @@
     }
   },
   "04_shots:shot_05": {
-    "input_hash": "9e34934367713d6c",
+    "input_hash": "d8f447363ea85e54",
     "output_path": "outputs/shots/shot_05.mp4",
-    "updated_at": "2026-11-26T00:14:42.633728+00:00",
+    "updated_at": "2026-11-26T00:18:39.469507+00:00",
     "metadata": {
       "model": "ffmpeg-zoompan-ken-burns",
       "duration_sec": 9.5
