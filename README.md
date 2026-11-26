@@ -1,5 +1,11 @@
 # The Second Birth (ሁለተኛው ልደት) — AI Heritage Short & Reproducible Pipeline
 
+> 🌐 **Live Interactive Multilingual Cinema Studio & Showcase:** **[https://abukoking94.github.io/the-second-birth-heritage-short/](https://abukoking94.github.io/the-second-birth-heritage-short/)**
+> 📱 **Direct Vertical (9:16) MP4 (Zero-Login):** **[https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_9x16.mp4](https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_9x16.mp4)**
+> 🎬 **Direct Horizontal (16:9) MP4 (Zero-Login):** **[https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_16x9.mp4](https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_16x9.mp4)**
+> 📄 **Online Written Report:** **[https://abukoking94.github.io/the-second-birth-heritage-short/REPORT_PRINT.html](https://abukoking94.github.io/the-second-birth-heritage-short/REPORT_PRINT.html)**
+
+
 > **10 Academy B2W0: AI-Content Generation — The Heritage Short**
 > **Story:** How my father—a brilliant top student from a poor Ethiopian village—was drawn by friends into a student political group he did not understand, survived an underground prison beating only because the soldiers had exhausted their strength on the prisoner before him, and emerged with a "second birth" and three timeless life lessons: **Discernment**, **Deep Human Compassion**, and **Gratitude for Freedom**.
 > **Language:** Narrated in **Amharic (አማርኛ)** with burned-in safe-area **English subtitles** and an original **Ethiopian Tizita Minor (Krar & Washint)** instrumental score.

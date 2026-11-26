@@ -1,5 +1,11 @@
 # REPORT.md — B2W0: AI-Content Generation ("The Second Birth" / ሁለተኛው ልደት)
 
+> 🌐 **Live Interactive Multilingual Cinema Studio & Showcase:** **[https://abukoking94.github.io/the-second-birth-heritage-short/](https://abukoking94.github.io/the-second-birth-heritage-short/)**
+> 📱 **Direct Vertical (9:16) MP4 (Zero-Login):** **[https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_9x16.mp4](https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_9x16.mp4)**
+> 🎬 **Direct Horizontal (16:9) MP4 (Zero-Login):** **[https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_16x9.mp4](https://abukoking94.github.io/the-second-birth-heritage-short/outputs/exports/heritage_16x9.mp4)**
+> 📄 **Online Written Report:** **[https://abukoking94.github.io/the-second-birth-heritage-short/REPORT_PRINT.html](https://abukoking94.github.io/the-second-birth-heritage-short/REPORT_PRINT.html)**
+
+
 > **10 Academy — Assignment 1 Written Report**
 > **Film Title:** *The Second Birth (ሁለተኛው ልደት)*
 > **Duration & Formats:** 78.0 seconds (`75.0s` story + `3.0s` AI Disclosure End Card) exported in both Vertical (`9:16`, `720×1280`) and Horizontal (`16:9`, `1280×720`) MP4s
