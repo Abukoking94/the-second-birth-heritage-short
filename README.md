@@ -50,18 +50,18 @@ Every stage is an independent Python script in `pipeline/` that reads **`storybo
 
 | Stage | Script | Model / Engine | Output Artifacts |
 | :---: | :--- | :--- | :--- |
-| **1. Script & Audit** | [`pipeline/01_script.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/01_script.py) | `gemini-3.5-flash-lite` (Google AI Studio) | Validates `storyboard.json` against JSON Schema; audits Amharic speech pacing & subtitle compliance → `outputs/script_audit.json` |
-| **2. Narration** | [`pipeline/02_narration.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/02_narration.py) | `gemini-3.8-flash-tts` (4-model rotation pool) | Synthesizes 24 kHz Amharic narration per shot (`outputs/narration/shot_01.wav`..`shot_10.wav`) + timed captions (`outputs/narration/subtitles.srt`) |
-| **3. Keyframes** | [`pipeline/03_keyframes.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/03_keyframes.py) | `@cf/black-forest-labs/flux-1-schnell` & `flux-2-klein-4b` (Cloudflare Workers AI) | Generates locked Character & Style Reference Sheet (`outputs/refs/character_sheet.png`) + 10 consistent shot keyframes (`outputs/keyframes/shot_01.png`..`shot_10.png`) |
-| **4. Moving Shots** | [`pipeline/04_shots.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/04_shots.py) | `Wan2.2-TI2V-5B` (Kaggle 2×T4 sync) + `FFmpeg 24fps Ken Burns` | Syncs Kaggle `Wan 2.2` I2V clips (`outputs/shots/wan22/`) and renders 2× oversampled 24fps multi-directional camera motion (`outputs/shots/shot_01.mp4`..`shot_10.mp4`) |
-| **5. Music Score** | [`pipeline/05_music.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/05_music.py) | `ACE-Step-1.5` (Kaggle sync) + Ethiopian Tizita Minor Synth | Generates 3 score candidates (`seeds 101, 202, 303`) in D-minor Tizita mode (68 BPM, krar & washint flute) and promotes `seed=202` → `outputs/music/chosen_score.wav` |
-| **6. Assembly** | [`pipeline/06_assemble.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/06_assemble.py) | `FFmpeg v9.0.2` (`sidechaincompress` + `loudnorm`) | Cuts picture to voice, burns safe-area English subtitles, ducks score under voice, normalises loudness to **`-14.0 LUFS` / `-1.0 dB` TP**, adds 3s AI End Card, and exports:<br>• `outputs/exports/radio_cut.mp4`<br>• `outputs/exports/heritage_16x9.mp4`<br>• `outputs/exports/heritage_9x16.mp4` |
+| **1. Script & Audit** | [`pipeline/01_script.py`](pipeline/01_script.py) | `gemini-3.5-flash-lite` (Google AI Studio) | Validates `storyboard.json` against JSON Schema; audits Amharic speech pacing & subtitle compliance → `outputs/script_audit.json` |
+| **2. Narration** | [`pipeline/02_narration.py`](pipeline/02_narration.py) | `gemini-3.8-flash-tts` (4-model rotation pool) | Synthesizes 24 kHz Amharic narration per shot (`outputs/narration/shot_01.wav`..`shot_10.wav`) + timed captions (`outputs/narration/subtitles.srt`) |
+| **3. Keyframes** | [`pipeline/03_keyframes.py`](pipeline/03_keyframes.py) | `@cf/black-forest-labs/flux-1-schnell` & `flux-2-klein-4b` (Cloudflare Workers AI) | Generates locked Character & Style Reference Sheet (`outputs/refs/character_sheet.png`) + 10 consistent shot keyframes (`outputs/keyframes/shot_01.png`..`shot_10.png`) |
+| **4. Moving Shots** | [`pipeline/04_shots.py`](pipeline/04_shots.py) | `Wan2.2-TI2V-5B` (Kaggle 2×T4 sync) + `FFmpeg 24fps Ken Burns` | Syncs Kaggle `Wan 2.2` I2V clips (`outputs/shots/wan22/`) and renders 2× oversampled 24fps multi-directional camera motion (`outputs/shots/shot_01.mp4`..`shot_10.mp4`) |
+| **5. Music Score** | [`pipeline/05_music.py`](pipeline/05_music.py) | `ACE-Step-1.5` (Kaggle sync) + Ethiopian Tizita Minor Synth | Generates 3 score candidates (`seeds 101, 202, 303`) in D-minor Tizita mode (68 BPM, krar & washint flute) and promotes `seed=202` → `outputs/music/chosen_score.wav` |
+| **6. Assembly** | [`pipeline/06_assemble.py`](pipeline/06_assemble.py) | `FFmpeg v9.0.2` (`sidechaincompress` + `loudnorm`) | Cuts picture to voice, burns safe-area English subtitles, ducks score under voice, normalises loudness to **`-14.0 LUFS` / `-1.0 dB` TP**, adds 3s AI End Card, and exports:<br>• `outputs/exports/radio_cut.mp4`<br>• `outputs/exports/heritage_16x9.mp4`<br>• `outputs/exports/heritage_9x16.mp4` |
 
 ---
 
 ## 3. What It Costs (Zero-Cost Execution Summary)
 
-Full telemetry is recorded in [`runs.jsonl`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/runs.jsonl) and analyzed in [`COSTS.md`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/COSTS.md):
+Full telemetry is recorded in [`runs.jsonl`](runs.jsonl) and analyzed in [`COSTS.md`](COSTS.md):
 
 - **Actual Money Spent:** **`$0.00 USD`** (100% free tiers from Ethiopia with no payment card attached).
 - **Cold-Cache Full Build Wall Time:** **`~3.5 – 4.6 minutes`** locally (`0.0` local GPU minutes; `~31.5` optional Kaggle T4 GPU minutes for Wan 2.2 & ACE-Step batch notebook).
