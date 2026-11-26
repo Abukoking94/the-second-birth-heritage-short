@@ -36,10 +36,10 @@ NARRATION_DIR = ROOT_DIR / "outputs" / "narration"
 SRT_OUTPUT_PATH = NARRATION_DIR / "subtitles.srt"
 
 TTS_MODELS = [
-    "gemini-3.8-flash-tts",
-    "gemini-3.8-flash-lite-tts",
     "gemini-2.5-flash-preview-tts",
     "gemini-3.1-flash-tts-preview",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
 ]
 
 
@@ -111,9 +111,9 @@ def call_gemini_tts(
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY missing in .env")
 
-    styled_prompt = f"Speak in Amharic with a {tts_style} tone: {narration_text}"
-    payload_with_voice = {
-        "contents": [{"parts": [{"text": styled_prompt}]}],
+    # Send pure Amharic text with locked prebuiltVoiceConfig (Orus deep male voice) on EVERY model
+    locked_voice_payload = {
+        "contents": [{"parts": [{"text": narration_text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
@@ -125,20 +125,14 @@ def call_gemini_tts(
             },
         },
     }
-    payload_simple = {
-        "contents": [{"parts": [{"text": narration_text}]}],
-    }
 
     errors: List[str] = []
+    # Always try the primary locked voice model first before rotating on 429
     for attempt in range(len(TTS_MODELS) * 2):
-        model = TTS_MODELS[(preferred_model_idx + attempt) % len(TTS_MODELS)]
+        model = TTS_MODELS[attempt % len(TTS_MODELS)]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        # gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts return audio/wav directly with simple or voice payload
-        active_payload = payload_simple if "3.8" in model else payload_with_voice
         try:
-            resp = requests.post(url, json=active_payload, timeout=45)
-            if resp.status_code != 200 and active_payload is payload_simple:
-                resp = requests.post(url, json=payload_with_voice, timeout=45)
+            resp = requests.post(url, json=locked_voice_payload, timeout=45)
             if resp.status_code == 200:
                 data = resp.json()
                 parts = (
@@ -158,16 +152,16 @@ def call_gemini_tts(
                             except Exception:
                                 rate = 24000
                         wav_bytes = pcm_to_wav_bytes(raw_bytes, sample_rate=rate)
-                        return wav_bytes, model, f"Generated via {model} ({mime})"
+                        return wav_bytes, model, f"Generated via {model} with locked voice={tts_voice} ({mime})"
                 errors.append(f"{model}: no inlineData in 200 response")
             elif resp.status_code == 429:
                 errors.append(f"{model}: HTTP 429 quota/rate limit")
-                time.sleep(2.5)
+                time.sleep(4.0)
             else:
                 errors.append(f"{model}: HTTP {resp.status_code} ({resp.text[:120]})")
         except Exception as exc:
             errors.append(f"{model}: {exc}")
-            time.sleep(1.5)
+            time.sleep(2.0)
 
     raise RuntimeError("All Gemini TTS models failed: " + " | ".join(errors))
 

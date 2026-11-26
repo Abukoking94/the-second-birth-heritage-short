@@ -8,91 +8,91 @@
   "02_narration:shot_01": {
     "input_hash": "84174db8506bf188",
     "output_path": "outputs/narration/shot_01.wav",
-    "updated_at": "2026-11-25T23:23:54.355494+00:00",
+    "updated_at": "2026-11-26T09:29:23.043525+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-tts",
-      "audio_duration_sec": 8.01
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 8.93
     }
   },
   "02_narration:shot_02": {
     "input_hash": "c6779de2f7bcfa74",
     "output_path": "outputs/narration/shot_02.wav",
-    "updated_at": "2026-11-25T23:24:14.671762+00:00",
+    "updated_at": "2026-11-26T09:29:31.318221+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-lite-tts",
-      "audio_duration_sec": 7.84
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 7.53
     }
   },
   "02_narration:shot_03": {
     "input_hash": "4b94e041636ba971",
     "output_path": "outputs/narration/shot_03.wav",
-    "updated_at": "2026-11-25T23:24:23.194816+00:00",
+    "updated_at": "2026-11-26T09:29:40.984735+00:00",
     "metadata": {
       "model": "gemini-2.5-flash-preview-tts",
-      "audio_duration_sec": 10.45
+      "audio_duration_sec": 9.77
     }
   },
   "02_narration:shot_04": {
     "input_hash": "3a38d9c2af5b683c",
     "output_path": "outputs/narration/shot_04.wav",
-    "updated_at": "2026-11-25T23:24:32.118664+00:00",
+    "updated_at": "2026-11-26T09:29:50.007573+00:00",
     "metadata": {
-      "model": "gemini-3.1-flash-tts-preview",
-      "audio_duration_sec": 10.6
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 7.49
     }
   },
   "02_narration:shot_05": {
     "input_hash": "6a61ea4517a10c80",
     "output_path": "outputs/narration/shot_05.wav",
-    "updated_at": "2026-11-25T23:24:53.336949+00:00",
+    "updated_at": "2026-11-26T09:30:00.673179+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-tts",
-      "audio_duration_sec": 9.78
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 10.77
     }
   },
   "02_narration:shot_06": {
     "input_hash": "2699f6393b6810fd",
     "output_path": "outputs/narration/shot_06.wav",
-    "updated_at": "2026-11-25T23:24:58.595493+00:00",
+    "updated_at": "2026-11-26T09:30:08.603586+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-lite-tts",
-      "audio_duration_sec": 6.91
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 7.77
     }
   },
   "02_narration:shot_07": {
     "input_hash": "bbb76bf0b41cb7df",
     "output_path": "outputs/narration/shot_07.wav",
-    "updated_at": "2026-11-25T23:25:06.860030+00:00",
+    "updated_at": "2026-11-26T09:30:17.872971+00:00",
     "metadata": {
       "model": "gemini-2.5-flash-preview-tts",
-      "audio_duration_sec": 10.41
+      "audio_duration_sec": 8.45
     }
   },
   "02_narration:shot_08": {
     "input_hash": "1f6b22c4c8fcd951",
     "output_path": "outputs/narration/shot_08.wav",
-    "updated_at": "2026-11-25T23:25:29.898427+00:00",
+    "updated_at": "2026-11-26T09:30:27.635680+00:00",
     "metadata": {
-      "model": "gemini-3.1-flash-tts-preview",
-      "audio_duration_sec": 10.56
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 8.81
     }
   },
   "02_narration:shot_09": {
     "input_hash": "5bfdda961eeb2117",
     "output_path": "outputs/narration/shot_09.wav",
-    "updated_at": "2026-11-25T23:25:36.223442+00:00",
+    "updated_at": "2026-11-26T09:34:37.790345+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-tts",
-      "audio_duration_sec": 9.38
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 9.57
     }
   },
   "02_narration:shot_10": {
     "input_hash": "098c23de49bdf564",
     "output_path": "outputs/narration/shot_10.wav",
-    "updated_at": "2026-11-25T23:25:40.903144+00:00",
+    "updated_at": "2026-11-26T09:30:53.881582+00:00",
     "metadata": {
-      "model": "gemini-3.8-flash-lite-tts",
-      "audio_duration_sec": 5.66
+      "model": "gemini-2.5-flash-preview-tts",
+      "audio_duration_sec": 6.13
     }
   },
   "05_music:score_v2_ambassel_masinko_begena_seed_404": {
@@ -219,9 +219,9 @@
     }
   },
   "04_shots:shot_02": {
-    "input_hash": "1ebc754c12965012",
+    "input_hash": "95ac17265c5a55fc",
     "output_path": "outputs/shots/shot_02.mp4",
-    "updated_at": "2026-11-26T00:14:33.908011+00:00",
+    "updated_at": "2026-11-26T10:16:20.740540+00:00",
     "metadata": {
       "model": "ffmpeg-zoompan-ken-burns",
       "duration_sec": 8.5
