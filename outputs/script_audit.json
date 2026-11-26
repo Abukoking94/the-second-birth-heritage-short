@@ -1,8 +1,8 @@
 {
-  "input_hash": "15eaefb0dfe09712",
+  "input_hash": "e5f11f12911d4821",
   "model": "gemini-3.5-flash-lite",
-  "latency_ms": 22933.2,
+  "latency_ms": 5722.5,
   "shot_count": 10,
-  "total_duration_sec": 78.0,
-  "audit_response": "```json\n{\n  \"overall_pacing_assessment\": \"The 75-second running time is well-distributed across the 10 shots, averaging about 7.5 seconds per shot, which provides a steady and contemplative narrative rhythm fitting for an Ethiopian heritage drama.\",\n  \"estimated_amharic_words_per_second\": 2.1,\n  \"subtitle_safe_area_compliance\": \"Compliant. All English subtitles are formatted into clean, two-line blocks well within standard cinematic safe zones.\",\n  \"thematic_clarity_of_three_lessons\": \"The three lessons are clearly delineated across shots 07, 08, and 09, transitioning logically from critical awareness to empathy, and finally to civic gratitude and personal responsibility.\"\n}\n```"
+  "total_duration_sec": 88.0,
+  "audit_response": "```json\n{\n  \"overall_pacing_assessment\": \"The pacing across the 75-second timeline (totaling 88.0 seconds across 10 shots) is generally well-suited for a dramatic heritage short film. It allows adequate breathing room for emotional resonance and heavy historical themes, though the total runtime slightly exceeds the nominal 75-second target by about 13 seconds and may need minor trimming to fit a strict broadcast window.\",\n  \"estimated_amharic_words_per_second\": 1.74,\n  \"subtitle_safe_area_compliance\": \"Compliant. All English subtitle lines are formatted into clean, balanced two-line breaks well within standard TV/cinematic title safe zones, ensuring high legibility against varied background contrast.\",\n  \"thematic_clarity_of_three_lessons\": \"High. The structural transition cleanly outlines the three core lessons: (1) exercising critical judgment over blind followership, (2) replacing bitterness with radical compassion, and (3) maintaining profound gratitude for modern freedom and self-determination.\"\n}\n```"
 }

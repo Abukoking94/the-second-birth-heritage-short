@@ -65,7 +65,7 @@ def build_zoompan_expr(direction: str, total_frames: int) -> str:
     return (
         f"scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={total_frames}:s=1280x720:fps=24,"
-        f"eq=contrast=1.03:saturation=1.04,format=yuv420p"
+        f"eq=brightness=0.05:contrast=1.04:saturation=1.12,format=yuv420p"
     )
 
 

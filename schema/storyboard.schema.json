@@ -46,7 +46,7 @@
     "target_duration_sec": {
       "type": "number",
       "minimum": 60,
-      "maximum": 90
+      "maximum": 120
     },
     "aspect_ratios": {
       "type": "array",

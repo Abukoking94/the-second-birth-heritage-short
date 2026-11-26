@@ -61,11 +61,18 @@ def call_cloudflare_flux(
     if "flux-2-klein" in model:
         # flux-2-klein-4b on Cloudflare Workers AI requires multipart/form-data
         files = {
-            "prompt": (None, prompt),
+            "prompt": (None, prompt[:920]),
             "steps": (None, str(num_steps)),
             "seed": (None, str(seed)),
         }
         resp = requests.post(url, headers=headers, files=files, timeout=60)
+        if resp.status_code != 200:
+            # Automatic fallback to flux-1-schnell if flux-2-klein-4b rejects a long prompt
+            fallback_model = "@cf/black-forest-labs/flux-1-schnell"
+            fb_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{fallback_model}"
+            fb_headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
+            resp = requests.post(fb_url, headers=fb_headers, json={"prompt": prompt, "steps": num_steps}, timeout=60)
+            model = fallback_model
     else:
         # flux-1-schnell accepts JSON {"prompt": ..., "steps": 4} (rejects /seed or /num_steps with code 5006)
         headers["Content-Type"] = "application/json"
