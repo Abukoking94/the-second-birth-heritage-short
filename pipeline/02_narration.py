@@ -127,9 +127,9 @@ def call_gemini_tts(
     }
 
     errors: List[str] = []
-    # Always try the primary locked voice model first before rotating on 429
+    # Distribute across locked-voice TTS models using preferred_model_idx to avoid 429 rate limits
     for attempt in range(len(TTS_MODELS) * 2):
-        model = TTS_MODELS[attempt % len(TTS_MODELS)]
+        model = TTS_MODELS[(preferred_model_idx + attempt) % len(TTS_MODELS)]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         try:
             resp = requests.post(url, json=locked_voice_payload, timeout=45)

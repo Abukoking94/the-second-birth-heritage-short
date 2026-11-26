@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "name": "the-second-birth-heritage-short",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/outputs/exports/(.*)\\.mp4",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
+  ]
+}

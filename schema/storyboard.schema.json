@@ -166,6 +166,8 @@
           },
           "seed": { "type": "integer" },
           "narration_text": { "type": "string", "minLength": 5 },
+          "narration_oromo": { "type": "string", "minLength": 5 },
+          "narration_tigrinya": { "type": "string", "minLength": 5 },
           "subtitle_en": { "type": "string", "minLength": 5 },
           "tts_voice": { "type": "string" },
           "tts_style": { "type": "string" }

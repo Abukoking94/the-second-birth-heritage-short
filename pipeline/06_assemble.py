@@ -41,9 +41,17 @@ TMP_DIR = ROOT_DIR / "outputs" / "tmp"
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = (
-        ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/calibrib.ttf"]
+        [
+            "C:/Windows/Fonts/ebrimabd.ttf",
+            "C:/Windows/Fonts/segoeuib.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+        ]
         if bold
-        else ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/calibri.ttf"]
+        else [
+            "C:/Windows/Fonts/ebrima.ttf",
+            "C:/Windows/Fonts/nyala.ttf",
+            "C:/Windows/Fonts/segoeui.ttf",
+        ]
     )
     for path in candidates:
         if Path(path).exists():
@@ -54,58 +62,100 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     return ImageFont.load_default()
 
 
+def wrap_text_lines(text: str, max_chars: int = 46) -> List[str]:
+    words = text.strip().replace("\n", " ").split()
+    lines: List[str] = []
+    cur = ""
+    for w in words:
+        if not cur:
+            cur = w
+        elif len(cur) + 1 + len(w) <= max_chars:
+            cur += " " + w
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines[:2]
+
+
 def create_subtitle_overlay_png(
-    subtitle_text: str,
+    subtitle_en: str,
     width: int,
     height: int,
     is_vertical: bool,
     out_png: Path,
+    subtitle_native: str = "",
 ) -> None:
     """
-    Render a transparent RGBA PNG containing burned-in English subtitles inside the platform
-    safe area (above the bottom 18% UI overlay zone on vertical 9:16).
+    Render a transparent RGBA PNG containing Dual Bilingual Subtitles:
+    - Top lines (Warm Gold, Ethiopic Ebrima Bold): Amharic narration_text
+    - Bottom lines (Crisp White, Ebrima Bold): English subtitle_en
+    Positioned inside the platform safe area (above the bottom 19% UI overlay zone on vertical 9:16).
     """
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    font_size = 28 if not is_vertical else 26
-    font = load_font(font_size, bold=True)
 
-    lines = [ln.strip() for ln in subtitle_text.strip().split("\n") if ln.strip()]
-    line_height = font_size + 10
-    block_h = len(lines) * line_height + 24
+    en_font_size = 23 if not is_vertical else 21
+    am_font_size = 22 if not is_vertical else 20
+    en_font = load_font(en_font_size, bold=True)
+    am_font = load_font(am_font_size, bold=True)
 
-    # Safe area vertical placement:
-    # Horizontal 16:9 -> bottom 10% margin; Vertical 9:16 -> 20% above bottom edge (safe from TikTok/Reels buttons)
-    bottom_margin = int(height * 0.20) if is_vertical else int(height * 0.08)
+    am_lines = wrap_text_lines(subtitle_native, max_chars=44 if not is_vertical else 36) if subtitle_native else []
+    en_lines = [ln.strip() for ln in subtitle_en.strip().split("\n") if ln.strip()]
+
+    am_lh = am_font_size + 7
+    en_lh = en_font_size + 7
+    divider_gap = 8 if am_lines else 0
+    block_h = len(am_lines) * am_lh + len(en_lines) * en_lh + divider_gap + 22
+
+    bottom_margin = int(height * 0.19) if is_vertical else int(height * 0.06)
     y_top = height - bottom_margin - block_h
 
-    # Measure widest line
     max_w = 0
-    for ln in lines:
-        bbox = draw.textbbox((0, 0), ln, font=font)
+    for ln in am_lines:
+        bbox = draw.textbbox((0, 0), ln, font=am_font)
+        max_w = max(max_w, bbox[2] - bbox[0])
+    for ln in en_lines:
+        bbox = draw.textbbox((0, 0), ln, font=en_font)
         max_w = max(max_w, bbox[2] - bbox[0])
 
-    pad_x = 28
-    box_x0 = max(20, (width - max_w) // 2 - pad_x)
-    box_x1 = min(width - 20, (width + max_w) // 2 + pad_x)
+    pad_x = 24
+    box_x0 = max(16, (width - max_w) // 2 - pad_x)
+    box_x1 = min(width - 16, (width + max_w) // 2 + pad_x)
     draw.rounded_rectangle(
         [box_x0, y_top, box_x1, y_top + block_h],
         radius=12,
-        fill=(12, 10, 8, 185),
-        outline=(218, 165, 92, 120),
+        fill=(12, 10, 8, 195),
+        outline=(235, 185, 98, 145),
         width=1,
     )
 
-    y_cursor = y_top + 12
-    for ln in lines:
-        bbox = draw.textbbox((0, 0), ln, font=font)
+    y_cursor = y_top + 10
+    # 1. Render Amharic (Ethiopic) Subtitle Lines in Warm Gold
+    for ln in am_lines:
+        bbox = draw.textbbox((0, 0), ln, font=am_font)
         lw = bbox[2] - bbox[0]
         x = (width - lw) // 2
-        # Subtle shadow outline
         for dx, dy in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
-            draw.text((x + dx, y_cursor + dy), ln, font=font, fill=(0, 0, 0, 240))
-        draw.text((x, y_cursor), ln, font=font, fill=(255, 248, 231, 255))
-        y_cursor += line_height
+            draw.text((x + dx, y_cursor + dy), ln, font=am_font, fill=(0, 0, 0, 240))
+        draw.text((x, y_cursor), ln, font=am_font, fill=(247, 202, 108, 255))
+        y_cursor += am_lh
+
+    if am_lines:
+        div_y = y_cursor + 2
+        draw.line([(box_x0 + 24, div_y), (box_x1 - 24, div_y)], fill=(235, 185, 98, 70), width=1)
+        y_cursor += divider_gap
+
+    # 2. Render English Subtitle Lines in Crisp White
+    for ln in en_lines:
+        bbox = draw.textbbox((0, 0), ln, font=en_font)
+        lw = bbox[2] - bbox[0]
+        x = (width - lw) // 2
+        for dx, dy in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
+            draw.text((x + dx, y_cursor + dy), ln, font=en_font, fill=(0, 0, 0, 240))
+        draw.text((x, y_cursor), ln, font=en_font, fill=(255, 250, 240, 255))
+        y_cursor += en_lh
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png, format="PNG")
@@ -448,7 +498,14 @@ def assemble_aspect_ratio_export(
             raise FileNotFoundError(f"Shot clip missing: {src_mp4}. Run Stage 4 first.")
 
         sub_png = TMP_DIR / f"sub_{aspect.replace(':', 'x')}_{shot_id}.png"
-        create_subtitle_overlay_png(shot["subtitle_en"], width, height, is_vertical, sub_png)
+        create_subtitle_overlay_png(
+            shot["subtitle_en"],
+            width,
+            height,
+            is_vertical,
+            sub_png,
+            subtitle_native=shot.get("narration_text", ""),
+        )
 
         dest_clip = TMP_DIR / f"graded_{aspect.replace(':', 'x')}_{shot_id}.mp4"
         dur = float(shot["duration_sec"])

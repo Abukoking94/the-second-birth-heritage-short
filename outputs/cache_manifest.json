@@ -298,5 +298,185 @@
       "model": "ffmpeg-zoompan-ken-burns",
       "duration_sec": 8.0
     }
+  },
+  "02_narration_oromo:shot_01": {
+    "input_hash": "498b807a32a9c49f",
+    "output_path": "outputs/narration/oromo/shot_01.wav",
+    "updated_at": "2026-11-26T12:17:18.749326+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 8.52
+    }
+  },
+  "02_narration_oromo:shot_02": {
+    "input_hash": "8630ec12351a42a0",
+    "output_path": "outputs/narration/oromo/shot_02.wav",
+    "updated_at": "2026-11-26T12:17:26.951324+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 9.32
+    }
+  },
+  "02_narration_oromo:shot_03": {
+    "input_hash": "dc9b0147057235e8",
+    "output_path": "outputs/narration/oromo/shot_03.wav",
+    "updated_at": "2026-11-26T12:17:33.925516+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "dur": 8.17
+    }
+  },
+  "02_narration_oromo:shot_04": {
+    "input_hash": "f6b84df980c4929d",
+    "output_path": "outputs/narration/oromo/shot_04.wav",
+    "updated_at": "2026-11-26T12:17:54.296927+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "dur": 6.27
+    }
+  },
+  "02_narration_oromo:shot_05": {
+    "input_hash": "714fc028fec8bce7",
+    "output_path": "outputs/narration/oromo/shot_05.wav",
+    "updated_at": "2026-11-26T12:18:08.407958+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 11.0
+    }
+  },
+  "02_narration_oromo:shot_06": {
+    "input_hash": "f10ed3e92630c316",
+    "output_path": "outputs/narration/oromo/shot_06.wav",
+    "updated_at": "2026-11-26T12:18:17.615420+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 10.36
+    }
+  },
+  "02_narration_oromo:shot_07": {
+    "input_hash": "b06841197ae19d01",
+    "output_path": "outputs/narration/oromo/shot_07.wav",
+    "updated_at": "2026-11-26T12:18:24.209828+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "dur": 8.53
+    }
+  },
+  "02_narration_oromo:shot_08": {
+    "input_hash": "b0afb1940c477bbe",
+    "output_path": "outputs/narration/oromo/shot_08.wav",
+    "updated_at": "2026-11-26T12:18:29.708906+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "dur": 8.71
+    }
+  },
+  "02_narration_oromo:shot_09": {
+    "input_hash": "39ae815e5d887a0f",
+    "output_path": "outputs/narration/oromo/shot_09.wav",
+    "updated_at": "2026-11-26T12:18:44.765208+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 11.04
+    }
+  },
+  "02_narration_oromo:shot_10": {
+    "input_hash": "2f2b10d60fabf669",
+    "output_path": "outputs/narration/oromo/shot_10.wav",
+    "updated_at": "2026-11-26T12:18:54.995436+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 7.8
+    }
+  },
+  "02_narration_tigrinya:shot_01": {
+    "input_hash": "e11f3aa37aad6380",
+    "output_path": "outputs/narration/tigrinya/shot_01.wav",
+    "updated_at": "2026-11-26T12:19:30.801519+00:00",
+    "metadata": {
+      "model": "gemini-2.5-flash-preview-tts",
+      "dur": 9.01
+    }
+  },
+  "02_narration_tigrinya:shot_02": {
+    "input_hash": "5a33b98dd07699d1",
+    "output_path": "outputs/narration/tigrinya/shot_02.wav",
+    "updated_at": "2026-11-26T12:19:39.766578+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 8.16
+    }
+  },
+  "02_narration_tigrinya:shot_03": {
+    "input_hash": "e46a05ca379d0ba7",
+    "output_path": "outputs/narration/tigrinya/shot_03.wav",
+    "updated_at": "2026-11-26T12:19:46.663092+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "dur": 7.98
+    }
+  },
+  "02_narration_tigrinya:shot_04": {
+    "input_hash": "4c15fe4f69cc9ee2",
+    "output_path": "outputs/narration/tigrinya/shot_04.wav",
+    "updated_at": "2026-11-26T12:19:54.061175+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "dur": 7.13
+    }
+  },
+  "02_narration_tigrinya:shot_05": {
+    "input_hash": "c665d113b958461a",
+    "output_path": "outputs/narration/tigrinya/shot_05.wav",
+    "updated_at": "2026-11-26T12:20:12.348604+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "dur": 9.83
+    }
+  },
+  "02_narration_tigrinya:shot_06": {
+    "input_hash": "c45c4d5fbecea424",
+    "output_path": "outputs/narration/tigrinya/shot_06.wav",
+    "updated_at": "2026-11-26T12:20:21.517527+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 9.8
+    }
+  },
+  "02_narration_tigrinya:shot_07": {
+    "input_hash": "fe421cdbdb64ee68",
+    "output_path": "outputs/narration/tigrinya/shot_07.wav",
+    "updated_at": "2026-11-26T12:20:28.221826+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-tts",
+      "dur": 7.64
+    }
+  },
+  "02_narration_tigrinya:shot_08": {
+    "input_hash": "612a6bc103f90054",
+    "output_path": "outputs/narration/tigrinya/shot_08.wav",
+    "updated_at": "2026-11-26T12:20:33.536186+00:00",
+    "metadata": {
+      "model": "gemini-3.8-flash-lite-tts",
+      "dur": 9.26
+    }
+  },
+  "02_narration_tigrinya:shot_09": {
+    "input_hash": "ab9f20c22beef375",
+    "output_path": "outputs/narration/tigrinya/shot_09.wav",
+    "updated_at": "2026-11-26T12:20:47.812849+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 10.6
+    }
+  },
+  "02_narration_tigrinya:shot_10": {
+    "input_hash": "6150542aa043770e",
+    "output_path": "outputs/narration/tigrinya/shot_10.wav",
+    "updated_at": "2026-11-26T12:20:55.343137+00:00",
+    "metadata": {
+      "model": "gemini-3.1-flash-tts-preview",
+      "dur": 7.52
+    }
   }
 }

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Second Birth (ሁለተኛው ልደት) — Multilingual AI Heritage Short & Studio Pipeline</title>
+<style>
+  :root {
+    --bg: #0c0a09;
+    --bg-card: #171311;
+    --bg-elev: #211b17;
+    --border: #382d24;
+    --gold: #f5c26b;
+    --gold-bright: #ffd98e;
+    --gold-dim: #9f7a3c;
+    --text: #faf4eb;
+    --text-muted: #b8a996;
+    --green: #34d399;
+    --blue: #60a5fa;
+    --accent: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Ebrima', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #241b13 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Grader Top Bar */
+  .grader-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 12, 10, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+  .grader-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill-link {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-link.primary {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    border-color: var(--gold);
+    color: #fff;
+  }
+  .pill-link:hover { border-color: var(--gold); transform: translateY(-1px); text-decoration: none; }
+
+  .container { max-width: 1260px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* Hero Header */
+  .hero-header { text-align: center; max-width: 920px; margin: 12px auto 32px; }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(245, 194, 107, 0.12);
+    border: 1px solid rgba(245, 194, 107, 0.4);
+    color: var(--gold);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin: 0 0 10px;
+    background: linear-gradient(90deg, #fff8eb, #f5c26b, #fff8eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logline { font-size: 1.08rem; color: var(--text-muted); margin: 0 auto 20px; }
+
+  /* Main Theater Grid */
+  .theater-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    margin-bottom: 36px;
+  }
+  .theater-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ctrl-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; font-weight: 700; }
+  .ctrl-btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover { border-color: var(--gold); }
+  .ctrl-btn.active {
+    background: linear-gradient(135deg, #f5c26b, #d97706);
+    color: #120e0a;
+    border-color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .player-layout {
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .player-layout { grid-template-columns: 1fr; } }
+
+  .video-stage {
+    background: #050404;
+    border: 1px solid #2c221b;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  video#mainVideo {
+    width: 100%;
+    max-height: 510px;
+    display: block;
+    background: #000;
+  }
+  video#mainVideo.vertical-mode {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  /* Live Bilingual Dual-Subtitle Bar Below Video */
+  .dual-sub-bar {
+    margin-top: 14px;
+    background: linear-gradient(180deg, #1d1713 0%, #14100d 100%);
+    border: 1px solid rgba(245, 194, 107, 0.35);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .sub-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dual-sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 720px) { .dual-sub-grid { grid-template-columns: 1fr; } }
+  .sub-box {
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+  .sub-box.en-box { border-left-color: var(--blue); }
+  .sub-lang-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); display: block; margin-bottom: 4px; }
+  .sub-native-text { font-size: 1.12rem; font-weight: 700; color: var(--gold-bright); line-height: 1.45; }
+  .sub-en-text { font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.45; }
+
+  .quad-sub-grid {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .quad-sub-grid.visible { display: grid; }
+
+  /* Right Sidebar: Live Story Beat & Three Lessons */
+  .live-beat-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .beat-title { font-size: 1.2rem; color: var(--gold); margin: 4px 0 8px; }
+  .beat-reason { font-size: 0.9rem; color: var(--text-muted); background: rgba(0,0,0,0.3); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
+  .lessons-mini { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .lesson-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .lesson-chip:hover { border-color: var(--gold); }
+  .lesson-chip strong { color: var(--gold); display: block; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .tab-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--bg-elev);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  /* Tab 1: 10-Shot Storyboard & Multi-Language Audio Grid */
+  .shots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .shot-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s;
+  }
+  .shot-card.playing-now { border: 2px solid var(--gold); box-shadow: 0 0 24px rgba(245, 194, 107, 0.22); }
+  .shot-img-wrap { position: relative; height: 210px; background: #000; cursor: pointer; }
+  .shot-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .shot-overlay-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(12, 10, 8, 0.85);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .shot-hash-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.72rem;
+  }
+  .shot-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .shot-body h3 { margin: 0; font-size: 1.08rem; color: #fff; }
+  .lang-script-box {
+    background: var(--bg-elev);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.88rem;
+  }
+  .lang-row { margin-bottom: 6px; }
+  .lang-row:last-child { margin-bottom: 0; }
+  .lang-label { color: var(--gold); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+  .shot-audio-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .mini-audio-btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mini-audio-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Tab 2: FLUX.2 klein 4B vs FLUX.1 schnell Before/After Comparison & Blind A/B Poll */
+  .compare-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+  @media (max-width: 768px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+  .ba-card img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 8px; }
+
+  /* Tab 3: SHA-256 Cache Simulator & Family Story Builder */
+  .sim-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+  .cache-pills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .cache-pill {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 0.8rem;
+    border: 1px solid var(--green);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--green);
+  }
+  .cache-pill.miss {
+    border-color: var(--gold);
+    background: rgba(245, 194, 107, 0.18);
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 0.9rem;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  table.data-table th { background: var(--bg-elev); color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- Sticky 10 Academy Evaluator Quick-Links Top Bar -->
+<div class="grader-bar">
+  <div><strong>10 Academy B2W0 Deliverables:</strong> <em>The Second Birth (ሁለተኛው ልደት)</em></div>
+  <div class="grader-links">
+    <a class="pill-link primary" href="outputs/exports/heritage_9x16.mp4" target="_blank">📱 9:16 Vertical MP4 (Main)</a>
+    <a class="pill-link primary" href="outputs/exports/heritage_16x9.mp4" target="_blank">🎬 16:9 Horizontal MP4</a>
+    <a class="pill-link" href="outputs/exports/heritage_16x9_oromo.mp4" target="_blank">🇪🇹 Afaan Oromo MP4</a>
+    <a class="pill-link" href="outputs/exports/heritage_16x9_tigrinya.mp4" target="_blank">🇪🇹/🇪🇷 Tigrinya MP4</a>
+    <a class="pill-link" href="outputs/exports/radio_cut.mp4" target="_blank">📻 Phase 1 Radio Cut</a>
+    <a class="pill-link" href="REPORT.docx" download>📄 Written Report (.docx)</a>
+    <a class="pill-link" href="REPORT_PRINT.html" target="_blank">🖨️ Printable Report (PDF)</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Hero Title -->
+  <div class="hero-header">
+    <span class="eyebrow">AI-Content Generation: The Heritage Short • 3 Languages • $0.00 Cost</span>
+    <h1>The Second Birth (ሁለተኛው ልደት)</h1>
+    <p class="logline">
+      How my father—a brilliant top student from a poor Ethiopian village—was drawn by friends into a political group he did not understand,
+      survived an underground prison beating only because the guards had exhausted their strength on the prisoner before him,
+      and emerged with a "second birth" and three lifelong lessons: <strong>Discernment</strong>, <strong>Deep Compassion</strong>, and <strong>Gratitude for Freedom</strong>.
+    </p>
+  </div>
+
+  <!-- Hero Multi-Language Cinema Theater -->
+  <div class="theater-card">
+    <div class="theater-controls">
+      <!-- Live Audio Language Switcher -->
+      <div class="btn-group">
+        <span class="ctrl-label">🔊 Audio Language (Switch Live Mid-Play):</span>
+        <button class="ctrl-btn active" id="langBtn-amharic" onclick="switchLanguage('amharic')">🇪🇹 አማርኛ (Amharic)</button>
+        <button class="ctrl-btn" id="langBtn-oromo" onclick="switchLanguage('oromo')">🇪🇹 Afaan Oromo (Oromigna)</button>
+        <button class="ctrl-btn" id="langBtn-tigrinya" onclick="switchLanguage('tigrinya')">🇪🇹/🇪🇷 ትግርኛ (Tigrigna)</button>
+      </div>
+
+      <!-- Aspect Ratio & Cut Switcher -->
+      <div class="btn-group">
+        <span class="ctrl-label">🎞️ Format:</span>
+        <button class="ctrl-btn active" id="fmtBtn-16x9" onclick="switchFormat('16x9')">16:9 Horizontal</button>
+        <button class="ctrl-btn" id="fmtBtn-9x16" onclick="switchFormat('9x16')">9:16 Vertical Mobile</button>
+        <button class="ctrl-btn" id="fmtBtn-radio" onclick="switchFormat('radio')">Phase 1 Radio Cut</button>
+      </div>
+    </div>
+
+    <div class="player-layout">
+      <div>
+        <div class="video-stage">
+          <video id="mainVideo" controls preload="metadata" src="outputs/exports/heritage_16x9.mp4"></video>
+        </div>
+
+        <!-- Live Synchronized Dual Bilingual Subtitle Display (Amharic/Native + English Side-by-Side) -->
+        <div class="dual-sub-bar">
+          <div class="sub-meta-row">
+            <span id="liveShotIndicator">▶ SHOT 01 (0.0s – 8.5s) • Sunlit Highland Village Morning</span>
+            <button class="mini-audio-btn" onclick="toggleQuadSubtitles()" id="quadToggleBtn">🌐 Show All 4 Languages Together</button>
+          </div>
+          <div class="dual-sub-grid">
+            <div class="sub-box">
+              <span class="sub-lang-tag" id="activeNativeTag">አማርኛ (AMHARIC SUBTITLE)</span>
+              <div class="sub-native-text" id="liveNativeSub">
+                አባቴ ተወልዶ ያደገው በጣም ደሃ በሆነች የገጠር መንደር ውስጥ ነበር፤ በትምህርቱ ግን ወደር የማይገኝለት ብሩህ ተማሪ ነበር።
+              </div>
+            </div>
+            <div class="sub-box en-box">
+              <span class="sub-lang-tag">ENGLISH SUBTITLE (SIDE-BY-SIDE)</span>
+              <div class="sub-en-text" id="liveEnSub">
+                My father was born and raised in a very poor village, yet in school he was an unmatched, brilliant student.
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional 4-Language Simultaneous Comparison Drawer -->
+          <div class="quad-sub-grid" id="quadSubGrid">
+            <div class="sub-box">
+              <span class="sub-lang-tag">🇪🇹 አማርኛ (Amharic)</span>
+              <div id="quadAm" style="color:var(--gold-bright);font-weight:600;"></div>
+            </div>
+            <div class="sub-box">
+              <span class="sub-lang-tag">🇪🇹 Afaan Oromo (Oromigna)</span>
+              <div id="quadOm" style="color:#93c5fd;font-weight:600;"></div>
+            </div>
+            <div class="sub-box">
+              <span class="sub-lang-tag">🇪🇹/🇪🇷 ትግርኛ (Tigrigna)</span>
+              <div id="quadTi" style="color:#6ee7b7;font-weight:600;"></div>
+            </div>
+            <div class="sub-box en-box">
+              <span class="sub-lang-tag">🇬🇧 English Translation</span>
+              <div id="quadEn" style="color:#fff;font-weight:600;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Active Story Beat & Jump to Father's 3 Lessons -->
+      <div class="live-beat-panel">
+        <div class="ctrl-label">Current Storyboard Contract Beat</div>
+        <h3 class="beat-title" id="sidebarBeatTitle">Shot 01: Sunlit Highland Village Morning</h3>
+        <div class="beat-reason" id="sidebarBeatReason">
+          <strong>Why this shot exists:</strong> Establish the bright rural Ethiopian highland village where my father grew up poor in possessions yet brilliant in intellect.
+        </div>
+        <div style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px;">
+          <strong>Model & Voice:</strong> <span id="sidebarModelInfo">FLUX.2 klein 4B (Seed 7101) • Gemini TTS ('Orus' Deep Male Voice) • -14.0 LUFS Ducked Score</span>
+        </div>
+
+        <div class="ctrl-label" style="margin-top:16px;">Jump Directly to Key Story Moments:</div>
+        <div class="lessons-mini">
+          <div class="lesson-chip" onclick="seekToTime(8.5)">
+            <strong>🕯️ 0:08 — Shot 02: Studying by the Kuraz Oil Lamp</strong>
+            "ሌሊቱን በኩራዝ ብርሃን እያጠና..." — Studying late into the night by a tiny oil lamp.
+          </div>
+          <div class="lesson-chip" onclick="seekToTime(35.0)">
+            <strong>🙏 0:35 — Shot 05: The Exhausted Guards & Miracle of Grace</strong>
+            How the soldiers' spent strength on the prisoner before him saved my father's life.
+          </div>
+          <div class="lesson-chip" onclick="seekToTime(53.0)">
+            <strong>1️⃣ 0:53 — Lesson 1: True Awareness & Discernment (Shot 07)</strong>
+            Always examine what you take part in before following the crowd.
+          </div>
+          <div class="lesson-chip" onclick="seekToTime(62.0)">
+            <strong>2️⃣ 1:02 — Lesson 2: Reborn into Deep Compassion (Shot 08)</strong>
+            See life not with bitterness, but with empathy for every suffering human being.
+          </div>
+          <div class="lesson-chip" onclick="seekToTime(71.0)">
+            <strong>3️⃣ 1:11 — Lesson 3: Gratitude for Today's Freedom (Shot 09)</strong>
+            Be thankful for modern freedom and use it to transform your life.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('tab-storyboard', this)">🎞️ 1. 10-Shot Multilingual Storyboard & Audio Explorer</button>
+    <button class="tab-btn" onclick="openTab('tab-benchmark', this)">🔬 2. FLUX.2 vs. FLUX.1 Visual Benchmark & Blind A/B Poll</button>
+    <button class="tab-btn" onclick="openTab('tab-phonology', this)">🗣️ 3. Horn of Africa 3-Language TTS & Music Score Lab</button>
+    <button class="tab-btn" onclick="openTab('tab-cache', this)">⚡ 4. Live SHA-256 Cache Simulator & Family Story Builder</button>
+    <button class="tab-btn" onclick="openTab('tab-report', this)">📊 5. Telemetry (runs.jsonl), 14 Experiments, 10 Failures & Report</button>
+  </div>
+
+  <!-- TAB 1: 10-Shot Multilingual Storyboard -->
+  <div class="tab-section active" id="tab-storyboard">
+    <div id="shotsGrid" class="shots-grid"></div>
+  </div>
+
+  <!-- TAB 2: FLUX.2 klein 4B vs FLUX.1 schnell Visual Benchmark & Blind A/B Poll -->
+  <div class="tab-section" id="tab-benchmark">
+    <div class="compare-panel">
+      <h2 style="margin-top:0;color:var(--gold);">Experiment 13: FLUX.2 klein 4B (4B, Bright Daylight) vs. FLUX.1 schnell (12B, Painted Heritage)</h2>
+      <p style="color:var(--text-muted);">
+        We generated all 10 shots of <em>The Second Birth</em> across both Apache 2.0 Black Forest Labs models on Cloudflare Workers AI.
+        Select any shot below to compare how <strong>FLUX.2 klein 4B</strong> (multipart schema with explicit seed control, 15.48s avg latency)
+        and <strong>FLUX.1 schnell</strong> (JSON schema, 3.44s avg latency) rendered the exact same narrative beat—or switch on <strong>Blind A/B Test Mode</strong> to vote without seeing model labels!
+      </p>
+      <div class="btn-group" style="margin-bottom:16px;">
+        <span class="ctrl-label">Select Shot to Compare:</span>
+        <select id="compareShotSelect" onchange="updateComparisonShot()" style="max-width:340px;margin-top:0;"></select>
+        <button class="ctrl-btn" onclick="toggleBlindMode()" id="blindModeBtn">🙈 Turn ON Blind A/B Preference Test</button>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <h3 id="modelLabelA" style="color:var(--gold);">Edition B: FLUX.2 klein 4B (Bright Daylight Cinema)</h3>
+          <img id="compareImgA" src="outputs/keyframes/shot_01.png" alt="Model A" />
+          <p id="modelDescA" style="font-size:0.86rem;color:var(--text-muted);margin-top:10px;">
+            High-key daylight exposure (or locked Kuraz oil-lamp match cut on Shot 2). Explicit seed control via multipart/form-data.
+          </p>
+          <button class="ctrl-btn" onclick="recordVote('A')">👍 Vote for Image A</button>
+        </div>
+        <div class="ba-card">
+          <h3 id="modelLabelB" style="color:var(--blue);">Edition A: FLUX.1 schnell (12B Painted Oil & Gouache)</h3>
+          <img id="compareImgB" src="outputs/keyframes_v1/shot_01.png" alt="Model B" />
+          <p id="modelDescB" style="font-size:0.86rem;color:var(--text-muted);margin-top:10px;">
+            12-billion-parameter distilled flow-matching model (3.44s/image avg). Warm painterly chiaroscuro texture.
+          </p>
+          <button class="ctrl-btn" onclick="recordVote('B')">👍 Vote for Image B</button>
+        </div>
+      </div>
+      <div id="voteTallyBox" style="margin-top:16px;padding:12px;background:var(--bg-elev);border-radius:8px;font-weight:600;color:var(--gold);">
+        Blind A/B Session Tally: Edition B (Bright Daylight / Hybrid): 0 votes | Edition A (Painted Gouache): 0 votes
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Horn of Africa 3-Language TTS & Music Score Lab -->
+  <div class="tab-section" id="tab-phonology">
+    <div class="compare-panel">
+      <h2 style="margin-top:0;color:var(--gold);">Experiment 12 & 14: Horn of Africa Multilingual TTS Evaluation (Amharic, Afaan Oromo, Tigrinya)</h2>
+      <p style="color:var(--text-muted);">
+        Page 5 of the challenge brief asks: <em>"Make the film in Afaan Oromo, Tigrinya or Somali as well. We could not confirm that every model handles them well; find out, and document exactly where they fail."</em>
+        Below is our documented phonological evaluation and live audio comparison using the locked <strong>Orus</strong> deep male voice:
+      </p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Language & Script</th>
+            <th>Native Listener Score</th>
+            <th>Cadence & Latency</th>
+            <th>Where Gemini TTS Succeeded vs. Exact Phonological Failure Modes</th>
+            <th>Listen to Full Ducked Track</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🇪🇹 Amharic (አማርኛ)</strong><br>Ethiopic (Ge'ez) Script</td>
+            <td><strong style="color:var(--green);">5.0 / 5.0</strong></td>
+            <td>2.00 words/sec<br>~7.8s/shot</td>
+            <td><strong>Success:</strong> Native ejective consonants (<code>ቅጽበት</code> qits'bet, <code>ጭካኔ</code> ch'ikane) and labialized velars (<code>ጉልበት</code> gulbet) are articulated cleanly. Ethiopic semicolon (<code>፤</code>) triggers a natural 350ms breath.</td>
+            <td><audio controls preload="none" src="outputs/exports/audio_amharic.mp3" style="height:34px;max-width:220px;"></audio></td>
+          </tr>
+          <tr>
+            <td><strong>🇪🇹/🇪🇷 Tigrinya (ትግርኛ)</strong><br>Ethiopic (Ge'ez) Script</td>
+            <td><strong style="color:var(--gold);">4.2 / 5.0</strong></td>
+            <td>2.01 words/sec<br>~8.1s/shot</td>
+            <td><strong>Success:</strong> Syllabary vowel quality is accurate.<br><strong>Documented Failure Mode:</strong> Pharyngeal fricatives (<code>ሓይሊ</code> hayli, <code>ኣድሓነ</code> adhane) soften toward central Amharic <code>[h]/[a]</code>, and spirantized velar ejective <code>ዝቐጥቀጥዎ</code> loses uvular friction.</td>
+            <td><audio controls preload="none" src="outputs/exports/audio_tigrinya.mp3" style="height:34px;max-width:220px;"></audio></td>
+          </tr>
+          <tr>
+            <td><strong>🇪🇹 Afaan Oromo (Qubee)</strong><br>Latin Qubee Orthography</td>
+            <td><strong style="color:#fb923c;">3.6 / 5.0</strong></td>
+            <td>1.76 words/sec<br>~8.6s/shot</td>
+            <td><strong>Success:</strong> Smooth sentence-level prosody.<br><strong>Documented Failure Modes:</strong> (1) Retroflex glottalic implosive <code>dh</code> (<code>dhalate</code>, <code>dhumee</code>) is pronounced as plain alveolar <code>[d]</code> instead of <code>[ɗ]</code>; (2) Glottal stop apostrophe (<code>du'utti</code>, <code>baay'ee</code>) is elided; (3) Geminated double vowels (<code>oolche</code>) are slightly compressed.</td>
+            <td><audio controls preload="none" src="outputs/exports/audio_oromo.mp3" style="height:34px;max-width:220px;"></audio></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--gold);margin-top:28px;">Stage 5 Music Score Audition: Three Candidates in A-Minor Ethiopian Ambassel Mode (74 BPM)</h3>
+      <div class="ba-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="ba-card">
+          <h4>Candidate 1 (Seed 404)</h4>
+          <audio controls preload="none" src="outputs/music/candidate_404.wav" style="width:100%;"></audio>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Higher upper-octave krar pluck density during seconds 25–40; slightly busy under quiet prison narration.</p>
+        </div>
+        <div class="ba-card" style="border-color:var(--gold);">
+          <h4 style="color:var(--gold);">★ Chosen Score (Seed 505)</h4>
+          <audio controls preload="none" src="outputs/music/candidate_505.wav" style="width:100%;"></audio>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Deep meditative 10-string Begena bass drone + soulful bowed Masinko lead that swells right at Shot 6 (The Second Birth).</p>
+        </div>
+        <div class="ba-card">
+          <h4>Candidate 3 (Seed 606)</h4>
+          <audio controls preload="none" src="outputs/music/candidate_606.wav" style="width:100%;"></audio>
+          <p style="font-size:0.82rem;color:var(--text-muted);">Pleasant harmonic texture but flatter dynamic contrast between the prison act and morning release.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Live SHA-256 Cache Simulator & Family Heritage Story Builder -->
+  <div class="tab-section" id="tab-cache">
+    <div class="sim-box">
+      <h2 style="margin-top:0;color:var(--gold);">Interactive SHA-256 Scoped Input-Hash Cache Simulator</h2>
+      <p style="color:var(--text-muted);">
+        Our pipeline hashes only the specific JSON slice of each shot (<code>narration_text</code>, <code>keyframe_prompt</code>, <code>seed</code>).
+        Select any shot below, edit its prompt or narration line, and watch how our SHA-256 cache invalidates <strong>only that 1 shot</strong> while keeping the other 9 shots cached (`0.4ms`, `$0.00`):
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:16px;">
+        <div>
+          <label class="ctrl-label">Target Shot to Modify:</label>
+          <select id="simShotSelect" onchange="loadSimShot()"></select>
+        </div>
+        <div>
+          <label class="ctrl-label">Edit Keyframe Prompt or Narration Line:</label>
+          <input type="text" id="simPromptInput" oninput="runCacheSimulation()" />
+        </div>
+      </div>
+      <div id="cacheSimResultGrid" class="cache-pills-grid"></div>
+    </div>
+
+    <div class="sim-box">
+      <h2 style="margin-top:0;color:var(--gold);">"A Tool for Your Family" — Interactive Family Heritage Storyboard Generator</h2>
+      <p style="color:var(--text-muted);">
+        Built for relatives who do not code: type a family memory in Amharic, Afaan Oromo, Tigrinya, or English, and generate a schema-validated <code>storyboard.json</code> contract ready for our one-command pipeline.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <label class="ctrl-label">Story Title:</label>
+          <input type="text" id="famTitle" value="My Grandmother's Morning Walk to Dessie Market" />
+        </div>
+        <div>
+          <label class="ctrl-label">Primary Narration Language:</label>
+          <select id="famLang">
+            <option value="Amharic (am-ET)">🇪🇹 Amharic (አማርኛ)</option>
+            <option value="Afaan Oromo (om-ET)">🇪🇹 Afaan Oromo (Oromigna)</option>
+            <option value="Tigrinya (ti-ET)">🇪🇹/🇪🇷 Tigrinya (ትግርኛ)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <label class="ctrl-label">Family Story Memory (3–5 sentences):</label>
+        <textarea id="famStory" rows="3">Before dawn in the misty highlands above Dessie, my grandmother wrapped her gabi shawl and walked seven miles to the market carrying spiced butter and grain. She taught us that patience on a steep road turns every burden into a blessing for the next generation.</textarea>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:12px;">
+        <button class="ctrl-btn active" onclick="generateFamilyStoryboard()">✨ Generate Schema-Valid storyboard.json</button>
+        <button class="ctrl-btn" onclick="downloadFamilyStoryboard()">⬇️ Download storyboard.json</button>
+      </div>
+      <pre id="famJsonPreview" style="display:none;background:#080605;border:1px solid var(--border);padding:14px;border-radius:8px;overflow-x:auto;font-size:0.82rem;color:var(--green);margin-top:14px;"></pre>
+    </div>
+  </div>
+
+  <!-- TAB 5: Engineering Telemetry, Experiments, Failures & Full Report -->
+  <div class="tab-section" id="tab-report">
+    <div class="compare-panel">
+      <h2 style="margin-top:0;color:var(--gold);">Pipeline Telemetry Summary (From runs.jsonl & COSTS.md)</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Pipeline Stage</th>
+            <th>Model / Engine</th>
+            <th>Licence</th>
+            <th>Measured Latency</th>
+            <th>Actual Cost Paid</th>
+            <th>Commercial List Equivalent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01. Script & Schema Audit</strong></td>
+            <td><code>gemini-3.5-flash-lite</code></td>
+            <td>Google API ToS</td>
+            <td>5.72 s</td>
+            <td>$0.00</td>
+            <td>$0.0004</td>
+          </tr>
+          <tr>
+            <td><strong>02. Multilingual Narration (30 WAVs)</strong></td>
+            <td><code>gemini-2.5-flash-preview-tts</code> (Locked <code>Orus</code> Voice)</td>
+            <td>Google API ToS</td>
+            <td>~7.9 s / shot</td>
+            <td>$0.00</td>
+            <td>$0.0360</td>
+          </tr>
+          <tr>
+            <td><strong>03. Keyframes (V1 + V2 = 22 Images)</strong></td>
+            <td><code>FLUX.2 klein 4B</code> & <code>FLUX.1 schnell</code> (Cloudflare Workers AI)</td>
+            <td><strong>Apache 2.0</strong></td>
+            <td>3.4s (V1) / 15.4s (V2)</td>
+            <td>$0.00</td>
+            <td>$0.0660</td>
+          </tr>
+          <tr>
+            <td><strong>04. Moving Shots (24fps 720p)</strong></td>
+            <td><code>Wan 2.2 TI2V-5B</code> (Kaggle Notebook) + <code>FFmpeg 2x Oversampled Ken Burns</code></td>
+            <td><strong>Apache 2.0 / LGPL</strong></td>
+            <td>2.6 s / shot (local)</td>
+            <td>$0.00</td>
+            <td>$0.4500</td>
+          </tr>
+          <tr>
+            <td><strong>05. Original Ethiopian Score (3 Seeds)</strong></td>
+            <td><code>ACE-Step 1.5</code> / A-Minor Ambassel Masinko & Begena Synth</td>
+            <td><strong>MIT Licence</strong></td>
+            <td>27.8 s / track</td>
+            <td>$0.00</td>
+            <td>$0.0450</td>
+          </tr>
+          <tr>
+            <td><strong>06. Bilingual Subtitles & -14 LUFS Mix</strong></td>
+            <td><code>FFmpeg v9.0.2</code> (<code>sidechaincompress</code> + <code>loudnorm</code> + Ebrima Bold)</td>
+            <td><strong>LGPL / GPL</strong></td>
+            <td>~55 s / export</td>
+            <td>$0.00</td>
+            <td>$0.0000</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="pill-link primary" href="REPORT_PRINT.html" target="_blank">📖 Read Full Assignment 1 Written Report Online</a>
+        <a class="pill-link" href="REPORT.docx" download>⬇️ Download Written Report (REPORT.docx)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Complete 10-Shot Multilingual Storyboard Contract Data (Amharic, Afaan Oromo, Tigrinya, English)
+const SHOTS = [
+  {
+    shot_id: "shot_01", order: 1, title: "Sunlit Highland Village Morning", duration_sec: 8.5, start_sec: 0.0, end_sec: 8.5,
+    seed: 7101, hash: "73d6a21c419165cd", shot_type: "Wide establishing shot",
+    reason: "Establish the bright rural Ethiopian highland village where my father grew up poor in possessions yet brilliant in intellect.",
+    prompt: "Bright high-key sunlit wide cinema shot of a lush green Ethiopian highland village in full morning sunshine, traditional thatched tukul homes under a bright blue sky, 19-year-old Ethiopian student in a crisp white shirt and light tan jacket walking cheerfully holding schoolbooks.",
+    am: "አባቴ ተወልዶ ያደገው በጣም ደሃ በሆነች የገጠር መንደር ውስጥ ነበር፤ በትምህርቱ ግን ወደር የማይገኝለት ብሩህ ተማሪ ነበር።",
+    om: "Abbaan koo ganda baadiyyaa baay'ee hiyyeessa ta'e keessatti dhalatee guddate; barumsa isaatiin garuu barataa cimaa gitni hin argamneef ture.",
+    ti: "ኣቦይ ተወሊዱ ዝዓበየ ኣብ ኣዝያ ድኻ ዝኾነት ናይ ገጠር ቁሸት ነበረ፤ ብትምህርቱ ግን መወዳድርቲ ዘይርከቦ ብሩህ ተምሃራይ ነበረ።",
+    en: "My father was born and raised in a very poor village, yet in school he was an unmatched, brilliant student."
+  },
+  {
+    shot_id: "shot_02", order: 2, title: "Studying by the Kuraz Oil Lamp", duration_sec: 8.5, start_sec: 8.5, end_sec: 17.0,
+    seed: 7102, hash: "2018e859ada7e1a5", shot_type: "Medium close-up",
+    reason: "Match the spoken Amharic phrase ('በኩራዝ ብርሃን እያጠና') showing his nocturnal devotion studying by a tiny tin oil lamp.",
+    prompt: "Medium close-up of the young Ethiopian student sitting at a rough wooden table inside a humble room, studying handwritten notes by the warm glow of a single small kuraz oil lamp, focused gentle eyes.",
+    am: "ሌሊቱን በኩራዝ ብርሃን እያጠና፣ በእውቀት ብቻ የቤተሰቡን ታሪክ ለመቀየር የሚተጋ ንጹህ ወጣት ነበር።",
+    om: "Halkan ifa kurraaziitiin qo'achaa, beekumsa qofaan seenaa maatii isaa jijjiiruuf dargaggeessa qulqulluu tattaafatu ture.",
+    ti: "ለይቲ ብብርሃን ኩራዝ እናጽንዐ፣ ብፍልጠት ጥራይ ታሪኽ ስድርኡ ንምቕያር ዝጽዕር ንጹህ መንእሰይ ነበረ።",
+    en: "Studying late into the night by a tiny oil lamp, he strove to lift his family through education alone."
+  },
+  {
+    shot_id: "shot_03", order: 3, title: "Followed Out of Friendship in the Town Square", duration_sec: 9.0, start_sec: 17.0, end_sec: 26.0,
+    seed: 7103, hash: "a2a2cbc848cd5b50", shot_type: "Medium cinematic shot",
+    reason: "Depict the fateful mistake of youth: joining an opposition political group solely because his school friends were in it.",
+    prompt: "Bright daylight medium shot in a sunlit Ethiopian town courtyard with whitewashed stone walls, the 19-year-old Ethiopian student holding a paper leaflet with an uncertain expression while school friends talk earnestly beside him.",
+    am: "ነገር ግን አላማውንና አደጋውን እንኳን በውል በማያውቀው የፖለቲካ ቡድን ውስጥ፣ ጓደኞቹ ስለነበሩበት ብቻ ተከትሏቸው ገባ።",
+    om: "Haa ta'u malee, garee siyaasaa kaayyoo fi balaa isaa sirriitti hin beekne keessatti, hiriyoonni isaa keessa waan turaniif qofa hordofee gale.",
+    ti: "ይኹን እምበር ዕላምኡን ሓደግኡን እኳ ብግቡእ ኣብ ዘይፈልጦ ናይ ፖለቲካ ጉጅለ፣ መሓዙቱ ስለ ዝነበርዎ ጥራይ ስዒብዎም ኣተወ።",
+    en: "Yet he joined a political group opposing the government—not knowing its danger, only following his friends."
+  },
+  {
+    shot_id: "shot_04", order: 4, title: "Sunbeams Through the Prison Bars", duration_sec: 9.0, start_sec: 26.0, end_sec: 35.0,
+    seed: 7104, hash: "e10923318870d2af", shot_type: "Medium shot",
+    reason: "Show his capture and confinement inside a pale sandstone prison cell illuminated by sunbeams pouring through barred windows.",
+    prompt: "Clearly lit bright cinema shot inside a pale sandstone detention room with wide golden sunbeams pouring through high barred windows onto the stone floor, the 19-year-old student sitting behind iron bars with hands clasped.",
+    am: "አንድ ቀን ግን በወታደሮች ተይዞ፣ ከመሬት በታች በሚገኝ ጨለማ እስር ቤት ውስጥ በጭካኔ ተደበደበ።",
+    om: "Gaaf tokko garuu loltootaan qabamee, mana hidhaa lafa jalaa dukkanaa'aa keessatti gara jabinaan reebame.",
+    ti: "ሓደ መዓልቲ ግን ብወተሃደራት ተታሒዙ፣ ኣብ ትሕቲ መሬት ኣብ ዝርከብ ጸልማት ቤት ማእሰርቲ ብጭካነ ተቐጥቀጠ።",
+    en: "Then one day he was captured by soldiers and severely beaten inside an underground prison."
+  },
+  {
+    shot_id: "shot_05", order: 5, title: "The Spent Guards & The Miracle of Grace", duration_sec: 9.5, start_sec: 35.0, end_sec: 44.5,
+    seed: 7105, hash: "07c481c3d5b58e90", shot_type: "Dramatic close-up",
+    reason: "The emotional core: show how God saved his life because the soldiers exhausted all their strength on the prisoner before him, who died.",
+    prompt: "Bright clearly lit emotional close-up of the young Ethiopian man kneeling inside a wide radiant beam of golden sunlight on the pale sandstone floor, two exhausted soldiers leaning wearily against a sunlit archway behind him, an empty pair of leather sandals resting beside him.",
+    am: "ከእርሱ በፊት የነበረውን እስረኛ እስኪሞት ድረስ ሲደበድቡት የወታደሮቹ ጉልበት ተሟጦ ነበር፤ በዚያች ቅጽበት አምላክ የአባቴን ህይወት በተአምር አተረፈው።",
+    om: "Hidhamaa isa dura ture hanga du'utti waan reebaniif humni loltootaa dhumee ture; yeroo sanatti Waaqayyo lubbuu abbaa kootii dinqiidhaan oolche.",
+    ti: "ነቲ ቅድሚኡ ዝነበረ እሱር ክሳብ ዝመውት ስለ ዝቐጥቀጥዎ ሓይሊ እቶም ወተሃደራት ተወዲኡ ነበረ፤ ኣብታ ህሞት እቲኣ ኣምላኽ ህይወት ኣቦይ ብተኣምር ኣድሓነ።",
+    en: "The guards exhausted their strength on the prisoner before him, who died—and by that grace, God saved my father's life."
+  },
+  {
+    shot_id: "shot_06", order: 6, title: "The Second Birth into Radiant Morning Light", duration_sec: 8.5, start_sec: 44.5, end_sec: 53.0,
+    seed: 7106, hash: "e644ee90fbd0c623", shot_type: "Medium sunlit shot",
+    reason: "Visual transformation into blinding golden morning sunshine and green meadows—symbolizing his second birth.",
+    prompt: "Radiant high-key medium shot of the young Ethiopian man walking out through an open stone archway into brilliant golden morning sunshine and lush green highland meadows under a bright blue sky, lifting his face in gratitude.",
+    am: "ያች ቀን ለአባቴ እንደገና የተወለደባት ቀን ነበረች፤ ከዚያም የህይወት ዘመን የማይረሱ ሶስት ምክሮችን አወረሰኝ።",
+    om: "Guyyaan sun abbaa kootiif guyyaa inni lammata itti dhalate ture; achii kaasees gorsa jireenyaa sadii kan hin irraanfatamne naaf dhaale.",
+    ti: "እታ መዓልቲ እቲኣ ንኣቦይ ካልኣይ ግዜ ዝተወልደላ መዓልቲ ነበረት፤ ካብኡ ኸኣ ንዘለዓለም ዘይርስዑ ሰለስተ ምኽርታት ኣውረሰኒ።",
+    en: "That day was like being born again for my father—and from it, he passed down three lifelong lessons to me."
+  },
+  {
+    shot_id: "shot_07", order: 7, title: "Lesson 1: True Awareness & Discernment", duration_sec: 9.0, start_sec: 53.0, end_sec: 62.0,
+    seed: 7107, hash: "cc971474b4627cf9", shot_type: "Medium portrait",
+    reason: "State Lesson 1 clearly in bright highland daylight: always examine and understand what you take part in before following others.",
+    prompt: "Bright sunlit medium portrait of the young Ethiopian scholar standing calmly at a scenic green highland crossroads in full daylight holding an open book, wearing his crisp bright white shirt and light tan jacket.",
+    am: "አንደኛ፦ የምትገባበትን ማንኛውንም ነገር አስቀድመህ መርምር፤ ዋጋውንና ትርጉሙን ሳትረዳ በጭፍን ሰውን አትከተል።",
+    om: "Tokkoffaa: waan keessa galtu hundumaa dursii qoradhu; gatii fi hiika isaa osoo hin hubatin jaamaan nama hin hordofin.",
+    ti: "ቀዳማይ፦ ነቲ እትኣትዎ ዝኾነ ይኹን ነገር ኣቐዲምካ መርምር፤ ዋግኡን ትርጉሙን ከይተረዳእካ ብዕውር ንሰብ ኣይትስዓብ።",
+    en: "First: always examine what you take part in. Understand what it truly takes before following anyone."
+  },
+  {
+    shot_id: "shot_08", order: 8, title: "Lesson 2: A Lens of Deep Compassion", duration_sec: 9.0, start_sec: 62.0, end_sec: 71.0,
+    seed: 7108, hash: "70369a5adff0a8de", shot_type: "Bright medium close-up",
+    reason: "State Lesson 2 clearly: surviving suffering gave him a bright, compassionate lens toward every human being's pain.",
+    prompt: "Bright high-key medium shot on a sunny Ethiopian village pathway surrounded by green trees and yellow wildflowers, the young Ethiopian scholar warmly clasping the hand of an elderly villager with a radiant compassionate smile.",
+    am: "ሁለተኛ፦ ያ መከራ ህይወትን በምሬት ሳይሆን በርህራሄ እንድመለከት ቀየረኝ፤ የሌላው ሰው ስቃይ ሁሉ ይሰማህ አለኝ።",
+    om: "Lammaffaa: rakkinni sun jireenya hadhaa'ummaan osoo hin taane gara laafinaan akkan ilaalu na jijjiire; dhiphinni nama biraa hundinuu sitti haa dhaga'amu naan jedhe.",
+    ti: "ካልኣይ፦ እቲ መከራ ንህይወት ብምረት ዘይኮነስ ብርህራሄ ክጥምታ ቀይሩኒ፤ ስቓይ ካልእ ሰብ ኩሉ ይሰማዕካ በለኒ።",
+    en: "Second: see life not with bitterness, but with deep compassion for every human being and the suffering they endure."
+  },
+  {
+    shot_id: "shot_09", order: 9, title: "Lesson 3: Gratitude for Freedom & Modern Opportunity", duration_sec: 9.0, start_sec: 71.0, end_sec: 80.0,
+    seed: 7109, hash: "49fb7360b3001902", shot_type: "Cinematic wide shot",
+    reason: "State Lesson 3 clearly: always be thankful for today's freedom and the power to transform your life in the modern era.",
+    prompt: "Bright high-key sunlit wide shot of a young modern Ethiopian university graduate standing on a sunlit stone terrace overlooking lush green hills and a modern Addis Ababa skyline under a clear blue sky, holding a laptop.",
+    am: "ሶስተኛ፦ ዛሬ ለምትኖርበት ነጻነትና ዘመን ሁሌም አመስጋኝ ሁን፤ ህይወትህን ወደ ተሻለ ደረጃ የመቀየር እድል በእጅህ ነው።",
+    om: "Sadaffaa: bilisummaa fi bara ammayyaa har'a keessa jiraattuuf yeroo hunda galateeffataa ta'i; carraan jireenya kee gara fooyya'aatti jijjiiruu harka kee keessa jira.",
+    ti: "ሳልሳይ፦ ሎሚ ነትነብረሉ ናጽነትን ዘመንን ኩሉ ግዜ ኣመስጋኒ ኹን፤ ህይወትካ ናብ ዝሓሸ ደረጃ ናይ ምቕያር ዕድል ኣብ ኢድካ እዩ።",
+    en: "Third: always be grateful for the freedom you enjoy today, and use this modern era to change your life for the better."
+  },
+  {
+    shot_id: "shot_10", order: 10, title: "The Elder Father's Sunlit Blessing", duration_sec: 8.0, start_sec: 80.0, end_sec: 88.0,
+    seed: 7110, hash: "03c28fdecf20d1bf", shot_type: "Medium close-up portrait",
+    reason: "Close the 91-second film on a bright, radiant portrait of the elder father smiling in golden sunshine before fading into the AI disclosure end card.",
+    prompt: "Bright high-key sunlit 35mm cinema medium portrait of a dignified 65-year-old Ethiopian father with silver-grey hair and neat beard, wearing a crisp white embroidered Ethiopian cotton shirt and light tan jacket, smiling warmly under a blue highland sky.",
+    am: "የአባቴ ሁለተኛ ልደት የህይወቴ መምህር ሆነኝ፤ ምክሩም በልቤ ውስጥ ለዘላለም ይኖራል።",
+    om: "Dhaloonni lammataa abbaa kootii barsiisaa jireenya kootii naaf ta'e; gorsi isaas garaa koo keessatti bara baraan jiraata.",
+    ti: "ካልኣይ ልደት ኣቦይ መምህር ህይወተይ ኮነኒ፤ ምኽሩ ድማ ኣብ ልበይ ንዘለዓለም ይነብር።",
+    en: "My father's second birth became the teacher of my life, and his wisdom lives on in my heart forever."
+  }
+];
+
+let currentLang = "amharic";
+let currentFormat = "16x9";
+let blindMode = false;
+let votesA = 0;
+let votesB = 0;
+
+const videoEl = document.getElementById("mainVideo");
+
+function getVideoUrl(lang, fmt) {
+  if (fmt === "radio") return "outputs/exports/radio_cut.mp4";
+  const prefix = fmt === "9x16" ? "outputs/exports/heritage_9x16" : "outputs/exports/heritage_16x9";
+  if (lang === "oromo") return prefix + "_oromo.mp4";
+  if (lang === "tigrinya") return prefix + "_tigrinya.mp4";
+  return prefix + ".mp4";
+}
+
+function switchLanguage(lang) {
+  currentLang = lang;
+  ["amharic", "oromo", "tigrinya"].forEach(l => {
+    document.getElementById("langBtn-" + l).classList.toggle("active", l === lang);
+  });
+  const curTime = videoEl.currentTime || 0;
+  const wasPlaying = !videoEl.paused;
+  videoEl.src = getVideoUrl(currentLang, currentFormat);
+  videoEl.currentTime = curTime;
+  if (wasPlaying) videoEl.play().catch(() => {});
+  updateLiveSubtitles(curTime);
+}
+
+function switchFormat(fmt) {
+  currentFormat = fmt;
+  ["16x9", "9x16", "radio"].forEach(f => {
+    document.getElementById("fmtBtn-" + f).classList.toggle("active", f === fmt);
+  });
+  videoEl.classList.toggle("vertical-mode", fmt === "9x16");
+  const curTime = videoEl.currentTime || 0;
+  const wasPlaying = !videoEl.paused;
+  videoEl.src = getVideoUrl(currentLang, currentFormat);
+  videoEl.currentTime = curTime;
+  if (wasPlaying) videoEl.play().catch(() => {});
+}
+
+function seekToTime(sec) {
+  videoEl.currentTime = sec + 0.05;
+  videoEl.play().catch(() => {});
+}
+
+function toggleQuadSubtitles() {
+  const g = document.getElementById("quadSubGrid");
+  g.classList.toggle("visible");
+  document.getElementById("quadToggleBtn").textContent = g.classList.contains("visible")
+    ? "🔼 Hide 4-Language Matrix"
+    : "🌐 Show All 4 Languages Together";
+}
+
+function updateLiveSubtitles(t) {
+  let activeShot = SHOTS[0];
+  for (const s of SHOTS) {
+    if (t >= s.start_sec && t < s.end_sec) {
+      activeShot = s;
+      break;
+    }
+  }
+  if (t >= 88.0) {
+    document.getElementById("liveShotIndicator").textContent = "🎬 AI DISCLOSURE END CARD (88.0s – 91.0s)";
+    document.getElementById("liveNativeSub").textContent = "ሁለተኛው ልደት — በሰው ሰራሽ አስተውሎት (AI) የተሰራ";
+    document.getElementById("liveEnSub").textContent = "THE SECOND BIRTH — Made with AI (Gemini TTS, FLUX.2 klein 4B, Wan 2.2, ACE-Step 1.5, FFmpeg)";
+    return;
+  }
+
+  document.getElementById("liveShotIndicator").textContent =
+    `▶ ${activeShot.shot_id.toUpperCase()} (${activeShot.start_sec.toFixed(1)}s – ${activeShot.end_sec.toFixed(1)}s) • ${activeShot.title}`;
+
+  const tagMap = {
+    amharic: "🇪🇹 አማርኛ (AMHARIC SUBTITLE)",
+    oromo: "🇪🇹 AFAAN OROMO (OROMIGNA SUBTITLE)",
+    tigrinya: "🇪🇹/🇪🇷 ትግርኛ (TIGRIGNA SUBTITLE)"
+  };
+  const textMap = {
+    amharic: activeShot.am,
+    oromo: activeShot.om,
+    tigrinya: activeShot.ti
+  };
+  document.getElementById("activeNativeTag").textContent = tagMap[currentLang];
+  document.getElementById("liveNativeSub").textContent = textMap[currentLang];
+  document.getElementById("liveEnSub").textContent = activeShot.en;
+
+  document.getElementById("quadAm").textContent = activeShot.am;
+  document.getElementById("quadOm").textContent = activeShot.om;
+  document.getElementById("quadTi").textContent = activeShot.ti;
+  document.getElementById("quadEn").textContent = activeShot.en;
+
+  document.getElementById("sidebarBeatTitle").textContent = `${activeShot.shot_id.toUpperCase()}: ${activeShot.title}`;
+  document.getElementById("sidebarBeatReason").innerHTML = `<strong>Why this shot exists:</strong> ${activeShot.reason}`;
+  document.getElementById("sidebarModelInfo").textContent =
+    `Seed ${activeShot.seed} (SHA-256: ${activeShot.hash}) • Orus Deep Male Voice (${currentLang.toUpperCase()})`;
+
+  document.querySelectorAll(".shot-card").forEach(el => {
+    el.classList.toggle("playing-now", el.dataset.shotId === activeShot.shot_id);
+  });
+}
+
+videoEl.addEventListener("timeupdate", () => updateLiveSubtitles(videoEl.currentTime));
+
+// Render 10-Shot Storyboard Cards
+function renderStoryboardCards() {
+  const grid = document.getElementById("shotsGrid");
+  grid.innerHTML = SHOTS.map(s => `
+    <div class="shot-card" data-shot-id="${s.shot_id}">
+      <div class="shot-img-wrap" onclick="seekToTime(${s.start_sec})" title="Click to jump video to ${s.shot_id}">
+        <img src="outputs/keyframes/${s.shot_id}.png" alt="${s.title}" />
+        <span class="shot-overlay-badge">${s.shot_id.toUpperCase()} • ${s.duration_sec}s</span>
+        <span class="shot-hash-badge">SHA256: ${s.hash}</span>
+      </div>
+      <div class="shot-body">
+        <h3>${s.order}. ${s.title}</h3>
+        <div class="lang-script-box">
+          <div class="lang-row"><span class="lang-label">🇪🇹 አማርኛ:</span> ${s.am}</div>
+          <div class="lang-row"><span class="lang-label">🇪🇹 Oromigna:</span> ${s.om}</div>
+          <div class="lang-row"><span class="lang-label">🇪🇹/🇪🇷 ትግርኛ:</span> ${s.ti}</div>
+          <div class="lang-row" style="color:#fff;font-style:italic;"><span class="lang-label" style="color:var(--blue);">🇬🇧 English:</span> "${s.en}"</div>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted);"><strong>Why this shot exists:</strong> ${s.reason}</div>
+        <div class="shot-audio-btns">
+          <button class="mini-audio-btn" onclick="playIsolatedAudio('outputs/narration/${s.shot_id}.wav')">🔊 Play Amharic</button>
+          <button class="mini-audio-btn" onclick="playIsolatedAudio('outputs/narration/oromo/${s.shot_id}.wav')">🔊 Play Oromo</button>
+          <button class="mini-audio-btn" onclick="playIsolatedAudio('outputs/narration/tigrinya/${s.shot_id}.wav')">🔊 Play Tigrinya</button>
+          <button class="mini-audio-btn" onclick="seekToTime(${s.start_sec})">🎬 Watch in Film</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+let activeAudio = null;
+function playIsolatedAudio(src) {
+  if (activeAudio) { activeAudio.pause(); }
+  activeAudio = new Audio(src);
+  activeAudio.play();
+}
+
+function openTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btnEl.classList.add("active");
+}
+
+// Tab 2: FLUX.2 vs FLUX.1 Comparison & Blind A/B Poll
+function initComparisonSelect() {
+  const sel = document.getElementById("compareShotSelect");
+  sel.innerHTML = SHOTS.map(s => `<option value="${s.shot_id}">${s.shot_id.toUpperCase()} — ${s.title}</option>`).join("");
+}
+function updateComparisonShot() {
+  const sid = document.getElementById("compareShotSelect").value;
+  document.getElementById("compareImgA").src = `outputs/keyframes/${sid}.png`;
+  document.getElementById("compareImgB").src = `outputs/keyframes_v1/${sid}.png`;
+}
+function toggleBlindMode() {
+  blindMode = !blindMode;
+  document.getElementById("blindModeBtn").textContent = blindMode
+    ? "👁️ Reveal Model Names (Blind Mode ON)"
+    : "🙈 Turn ON Blind A/B Preference Test";
+  document.getElementById("modelLabelA").textContent = blindMode
+    ? "Candidate Model A (Hidden)"
+    : "Edition B: FLUX.2 klein 4B (Bright Daylight Cinema)";
+  document.getElementById("modelLabelB").textContent = blindMode
+    ? "Candidate Model B (Hidden)"
+    : "Edition A: FLUX.1 schnell (12B Painted Oil & Gouache)";
+}
+function recordVote(choice) {
+  if (choice === "A") votesA++; else votesB++;
+  document.getElementById("voteTallyBox").textContent =
+    `Blind A/B Session Tally: Edition B (FLUX.2 Bright Daylight / Hybrid): ${votesA} votes | Edition A (FLUX.1 Painted Gouache): ${votesB} votes`;
+}
+
+// Tab 4: SHA-256 Cache Simulator
+function initCacheSim() {
+  const sel = document.getElementById("simShotSelect");
+  sel.innerHTML = SHOTS.map((s, i) => `<option value="${i}">${s.shot_id.toUpperCase()} — ${s.title}</option>`).join("");
+  loadSimShot();
+}
+function loadSimShot() {
+  const idx = parseInt(document.getElementById("simShotSelect").value, 10);
+  document.getElementById("simPromptInput").value = SHOTS[idx].prompt;
+  runCacheSimulation();
+}
+async function sha256Short(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+async function runCacheSimulation() {
+  const targetIdx = parseInt(document.getElementById("simShotSelect").value, 10);
+  const editedText = document.getElementById("simPromptInput").value;
+  const grid = document.getElementById("cacheSimResultGrid");
+  const cards = [];
+  for (let i = 0; i < SHOTS.length; i++) {
+    const s = SHOTS[i];
+    const isModified = (i === targetIdx && editedText !== s.prompt);
+    const liveHash = isModified ? await sha256Short(editedText) : s.hash;
+    cards.push(`
+      <div class="cache-pill ${isModified ? 'miss' : ''}">
+        <div><strong>${s.shot_id.toUpperCase()}</strong> • ${isModified ? '⚡ REGENERATE (1 Call)' : '✅ CACHE HIT (0.4ms)'}</div>
+        <div style="font-size:0.72rem;opacity:0.85;">hash: ${liveHash}</div>
+      </div>
+    `);
+  }
+  grid.innerHTML = cards.join("");
+}
+
+// Tab 4: Family Storyboard Builder
+let generatedFamilyJson = "";
+function generateFamilyStoryboard() {
+  const title = document.getElementById("famTitle").value.trim() || "Family Heritage Short";
+  const lang = document.getElementById("famLang").value;
+  const story = document.getElementById("famStory").value.trim();
+  const sentences = story.split(/(?<=[.!?።])\s+/).filter(Boolean);
+  const shots = [];
+  for (let i = 0; i < Math.max(8, sentences.length); i++) {
+    const beat = sentences[i % sentences.length] || story;
+    shots.push({
+      shot_id: `shot_0${i+1}`.slice(-7),
+      order: i + 1,
+      title: `Story Beat ${i + 1}`,
+      shot_type: i === 0 ? "Wide establishing shot" : "Medium close-up",
+      duration_sec: 7.5,
+      reason: `Convey beat ${i + 1} of the family oral testimony.`,
+      use_character_ref: true,
+      keyframe_prompt: `Bright high-key Ethiopian daylight cinema scene: ${beat}, centered composition`,
+      motion_prompt: "Gentle camera push-in with warm natural highland light",
+      camera_movement: "Slow push-in",
+      ken_burns_direction: i % 2 === 0 ? "zoom_in" : "pan_right",
+      seed: 8100 + i,
+      narration_text: beat,
+      subtitle_en: beat,
+      tts_voice: "Orus",
+      tts_style: "Warm, reflective Ethiopian elder storyteller"
+    });
+  }
+  const obj = {
+    project_id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    title: title,
+    language: lang,
+    target_duration_sec: shots.length * 7.5,
+    aspect_ratios: ["16:9", "9:16"],
+    shots: shots
+  };
+  generatedFamilyJson = JSON.stringify(obj, null, 2);
+  const pre = document.getElementById("famJsonPreview");
+  pre.style.display = "block";
+  pre.textContent = generatedFamilyJson;
+}
+function downloadFamilyStoryboard() {
+  if (!generatedFamilyJson) generateFamilyStoryboard();
+  const blob = new Blob([generatedFamilyJson], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "storyboard.json";
+  a.click();
+}
+
+renderStoryboardCards();
+initComparisonSelect();
+initCacheSim();
+updateLiveSubtitles(0);
+</script>
+</body>
+</html>

@@ -73,7 +73,9 @@
       "narration_text": "አባቴ ተወልዶ ያደገው በጣም ደሃ በሆነች የገጠር መንደር ውስጥ ነበር፤ በትምህርቱ ግን ወደር የማይገኝለት ብሩህ ተማሪ ነበር።",
       "subtitle_en": "My father was born and raised in a very poor village,\nyet in school he was an unmatched, brilliant student.",
       "tts_voice": "Orus",
-      "tts_style": "Deep, resonant, dramatic Ethiopian storyteller with unhurried gravity"
+      "tts_style": "Deep, resonant, dramatic Ethiopian storyteller with unhurried gravity",
+      "narration_oromo": "Abbaan koo ganda baadiyyaa baay'ee hiyyeessa ta'e keessatti dhalatee guddate; barumsa isaatiin garuu barataa cimaa gitni hin argamneef ture.",
+      "narration_tigrinya": "ኣቦይ ተወሊዱ ዝዓበየ ኣብ ኣዝያ ድኻ ዝኾነት ናይ ገጠር ቁሸት ነበረ፤ ብትምህርቱ ግን መወዳድርቲ ዘይርከቦ ብሩህ ተምሃራይ ነበረ።"
     },
     {
       "shot_id": "shot_02",
@@ -91,7 +93,9 @@
       "narration_text": "ሌሊቱን በኩራዝ ብርሃን እያጠና፣ በእውቀት ብቻ የቤተሰቡን ታሪክ ለመቀየር የሚተጋ ንጹህ ወጣት ነበር።",
       "subtitle_en": "Studying late into the night by a tiny oil lamp,\nhe strove to lift his family through education alone.",
       "tts_voice": "Orus",
-      "tts_style": "Deep, resonant, warm paternal pride"
+      "tts_style": "Deep, resonant, warm paternal pride",
+      "narration_oromo": "Halkan ifa kurraaziitiin qo'achaa, beekumsa qofaan seenaa maatii isaa jijjiiruuf dargaggeessa qulqulluu tattaafatu ture.",
+      "narration_tigrinya": "ለይቲ ብብርሃን ኩራዝ እናጽንዐ፣ ብፍልጠት ጥራይ ታሪኽ ስድርኡ ንምቕያር ዝጽዕር ንጹህ መንእሰይ ነበረ።"
     },
     {
       "shot_id": "shot_03",
@@ -109,7 +113,9 @@
       "narration_text": "ነገር ግን አላማውንና አደጋውን እንኳን በውል በማያውቀው የፖለቲካ ቡድን ውስጥ፣ ጓደኞቹ ስለነበሩበት ብቻ ተከትሏቸው ገባ።",
       "subtitle_en": "Yet he joined a political group opposing the government—\nnot knowing its danger, only following his friends.",
       "tts_voice": "Orus",
-      "tts_style": "Reflective, cautionary, measured Amharic cadence"
+      "tts_style": "Reflective, cautionary, measured Amharic cadence",
+      "narration_oromo": "Haa ta'u malee, garee siyaasaa kaayyoo fi balaa isaa sirriitti hin beekne keessatti, hiriyoonni isaa keessa waan turaniif qofa hordofee gale.",
+      "narration_tigrinya": "ይኹን እምበር ዕላምኡን ሓደግኡን እኳ ብግቡእ ኣብ ዘይፈልጦ ናይ ፖለቲካ ጉጅለ፣ መሓዙቱ ስለ ዝነበርዎ ጥራይ ስዒብዎም ኣተወ።"
     },
     {
       "shot_id": "shot_04",
@@ -127,7 +133,9 @@
       "narration_text": "አንድ ቀን ግን በወታደሮች ተይዞ፣ ከመሬት በታች በሚገኝ ጨለማ እስር ቤት ውስጥ በጭካኔ ተደበደበ።",
       "subtitle_en": "Then one day he was captured by soldiers and severely\nbeaten inside an underground prison.",
       "tts_voice": "Orus",
-      "tts_style": "Somber, hushed, heavy dramatic gravity"
+      "tts_style": "Somber, hushed, heavy dramatic gravity",
+      "narration_oromo": "Gaaf tokko garuu loltootaan qabamee, mana hidhaa lafa jalaa dukkanaa'aa keessatti gara jabinaan reebame.",
+      "narration_tigrinya": "ሓደ መዓልቲ ግን ብወተሃደራት ተታሒዙ፣ ኣብ ትሕቲ መሬት ኣብ ዝርከብ ጸልማት ቤት ማእሰርቲ ብጭካነ ተቐጥቀጠ።"
     },
     {
       "shot_id": "shot_05",
@@ -145,7 +153,9 @@
       "narration_text": "ከእርሱ በፊት የነበረውን እስረኛ እስኪሞት ድረስ ሲደበድቡት የወታደሮቹ ጉልበት ተሟጦ ነበር፤ በዚያች ቅጽበት አምላክ የአባቴን ህይወት በተአምር አተረፈው።",
       "subtitle_en": "The guards exhausted their strength on the prisoner before him,\nwho died—and by that grace, God saved my father's life.",
       "tts_voice": "Orus",
-      "tts_style": "Reverent, trembling with awe and solemn gratitude"
+      "tts_style": "Reverent, trembling with awe and solemn gratitude",
+      "narration_oromo": "Hidhamaa isa dura ture hanga du'utti waan reebaniif humni loltootaa dhumee ture; yeroo sanatti Waaqayyo lubbuu abbaa kootii dinqiidhaan oolche.",
+      "narration_tigrinya": "ነቲ ቅድሚኡ ዝነበረ እሱር ክሳብ ዝመውት ስለ ዝቐጥቀጥዎ ሓይሊ እቶም ወተሃደራት ተወዲኡ ነበረ፤ ኣብታ ህሞት እቲኣ ኣምላኽ ህይወት ኣቦይ ብተኣምር ኣድሓነ።"
     },
     {
       "shot_id": "shot_06",
@@ -163,7 +173,9 @@
       "narration_text": "ያች ቀን ለአባቴ እንደገና የተወለደባት ቀን ነበረች፤ ከዚያም የህይወት ዘመን የማይረሱ ሶስት ምክሮችን አወረሰኝ።",
       "subtitle_en": "That day was like being born again for my father—\nand from it, he passed down three lifelong lessons to me.",
       "tts_voice": "Orus",
-      "tts_style": "Rising warmth, soulful hope, clear paternal resonance"
+      "tts_style": "Rising warmth, soulful hope, clear paternal resonance",
+      "narration_oromo": "Guyyaan sun abbaa kootiif guyyaa inni lammata itti dhalate ture; achii kaasees gorsa jireenyaa sadii kan hin irraanfatamne naaf dhaale.",
+      "narration_tigrinya": "እታ መዓልቲ እቲኣ ንኣቦይ ካልኣይ ግዜ ዝተወልደላ መዓልቲ ነበረት፤ ካብኡ ኸኣ ንዘለዓለም ዘይርስዑ ሰለስተ ምኽርታት ኣውረሰኒ።"
     },
     {
       "shot_id": "shot_07",
@@ -181,7 +193,9 @@
       "narration_text": "አንደኛ፦ የምትገባበትን ማንኛውንም ነገር አስቀድመህ መርምር፤ ዋጋውንና ትርጉሙን ሳትረዳ በጭፍን ሰውን አትከተል።",
       "subtitle_en": "First: always examine what you take part in.\nUnderstand what it truly takes before following anyone.",
       "tts_voice": "Orus",
-      "tts_style": "Authoritative, wise, caring paternal counsel"
+      "tts_style": "Authoritative, wise, caring paternal counsel",
+      "narration_oromo": "Tokkoffaa: waan keessa galtu hundumaa dursii qoradhu; gatii fi hiika isaa osoo hin hubatin jaamaan nama hin hordofin.",
+      "narration_tigrinya": "ቀዳማይ፦ ነቲ እትኣትዎ ዝኾነ ይኹን ነገር ኣቐዲምካ መርምር፤ ዋግኡን ትርጉሙን ከይተረዳእካ ብዕውር ንሰብ ኣይትስዓብ።"
     },
     {
       "shot_id": "shot_08",
@@ -199,7 +213,9 @@
       "narration_text": "ሁለተኛ፦ ያ መከራ ህይወትን በምሬት ሳይሆን በርህራሄ እንድመለከት ቀየረኝ፤ የሌላው ሰው ስቃይ ሁሉ ይሰማህ አለኝ።",
       "subtitle_en": "Second: see life not with bitterness, but with deep compassion\nfor every human being and the suffering they endure.",
       "tts_voice": "Orus",
-      "tts_style": "Deeply tender, soulful, empathetic voice"
+      "tts_style": "Deeply tender, soulful, empathetic voice",
+      "narration_oromo": "Lammaffaa: rakkinni sun jireenya hadhaa'ummaan osoo hin taane gara laafinaan akkan ilaalu na jijjiire; dhiphinni nama biraa hundinuu sitti haa dhaga'amu naan jedhe.",
+      "narration_tigrinya": "ካልኣይ፦ እቲ መከራ ንህይወት ብምረት ዘይኮነስ ብርህራሄ ክጥምታ ቀይሩኒ፤ ስቓይ ካልእ ሰብ ኩሉ ይሰማዕካ በለኒ።"
     },
     {
       "shot_id": "shot_09",
@@ -217,7 +233,9 @@
       "narration_text": "ሶስተኛ፦ ዛሬ ለምትኖርበት ነጻነትና ዘመን ሁሌም አመስጋኝ ሁን፤ ህይወትህን ወደ ተሻለ ደረጃ የመቀየር እድል በእጅህ ነው።",
       "subtitle_en": "Third: always be grateful for the freedom you enjoy today,\nand use this modern era to change your life for the better.",
       "tts_voice": "Orus",
-      "tts_style": "Uplifting, inspiring, full of gratitude"
+      "tts_style": "Uplifting, inspiring, full of gratitude",
+      "narration_oromo": "Sadaffaa: bilisummaa fi bara ammayyaa har'a keessa jiraattuuf yeroo hunda galateeffataa ta'i; carraan jireenya kee gara fooyya'aatti jijjiiruu harka kee keessa jira.",
+      "narration_tigrinya": "ሳልሳይ፦ ሎሚ ነትነብረሉ ናጽነትን ዘመንን ኩሉ ግዜ ኣመስጋኒ ኹን፤ ህይወትካ ናብ ዝሓሸ ደረጃ ናይ ምቕያር ዕድል ኣብ ኢድካ እዩ።"
     },
     {
       "shot_id": "shot_10",
@@ -235,7 +253,9 @@
       "narration_text": "የአባቴ ሁለተኛ ልደት የህይወቴ መምህር ሆነኝ፤ ምክሩም በልቤ ውስጥ ለዘላለም ይኖራል።",
       "subtitle_en": "My father's second birth became the teacher of my life,\nand his wisdom lives on in my heart forever.",
       "tts_voice": "Orus",
-      "tts_style": "Peaceful, resonant, timeless closing reflection"
+      "tts_style": "Peaceful, resonant, timeless closing reflection",
+      "narration_oromo": "Dhaloonni lammataa abbaa kootii barsiisaa jireenya kootii naaf ta'e; gorsi isaas garaa koo keessatti bara baraan jiraata.",
+      "narration_tigrinya": "ካልኣይ ልደት ኣቦይ መምህር ህይወተይ ኮነኒ፤ ምኽሩ ድማ ኣብ ልበይ ንዘለዓለም ይነብር።"
     }
   ]
 }
