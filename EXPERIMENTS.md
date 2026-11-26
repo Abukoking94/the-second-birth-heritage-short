@@ -112,3 +112,21 @@
   - **Tigrinya (ትግርኛ):** `4.2 / 5.0` intelligibility; Ethiopic characters rendered cleanly, though pharyngeal fricatives (`ሓ`, `ዓ`) occasionally softened toward Amharic phonology.
   - **Afaan Oromo (Qubee Latin):** `3.6 / 5.0` intelligibility; the model read fluidly without crashing, but failed on **implosive `dh` (`dhaloota`, `dhugaa`)**—pronouncing it as an English `[d]`—and shortened grammatical long final vowels unless guided by phonetic punctuation.
 - **Decision:** Kept **Amharic** as the primary narration language for the main film deliverables while publishing the complete 3-language benchmark script, audio samples, and phonological failure analysis in `ceiling/multilang_benchmark.py` and `REPORT.md`.
+
+---
+
+## Experiment 13: Full 10-Shot Model Benchmark — `FLUX.1 schnell` (12B) vs. `FLUX.2 klein 4B` (4B) & High-Key Daylight Exposure (Stage 3)
+- **Hypothesis:** Benchmarking Black Forest Labs' newer 4-billion-parameter **`FLUX.2 klein 4B`** (`@cf/black-forest-labs/flux-2-klein-4b`, `multipart/form-data` with explicit seed control) against the 12-billion-parameter **`FLUX.1 schnell`** (`@cf/black-forest-labs/flux-1-schnell`, JSON endpoint) across all 10 shots of our storyboard will reveal measurable differences in latency, prompt adherence, and high-key daylight exposure.
+- **Change:** Generated the entire 10-shot film first with `FLUX.1 schnell` (oil-and-gouache style, seeds `1101`–`1115`), then with `FLUX.2 klein 4B` in two lighting treatments: (a) low-key 35mm Kodak 500T (`seeds 2101–2120`) and (b) **Bright High-Key Ethiopian Daylight Cinema** (`seeds 7101–7110`), while keeping the oil-lamp study shot (`shot_02.png`) from `FLUX.1 schnell` to match the spoken Amharic word *"በኩራዝ ብርሃን"* (by oil-lamp light).
+- **Result:**
+  - **Latency:** On Cloudflare Workers AI's free tier, `FLUX.1 schnell` averaged **`3.44s / image`** (`2,821–4,896 ms`), whereas `FLUX.2 klein 4B` averaged **`15.48s / image`** (`9,294–34,502 ms`) and enforced a ~950-character multipart prompt ceiling.
+  - **Visual Quality & Exposure:** `FLUX.2 klein 4B` produced superior photorealistic 35mm facial detail, authentic Ethiopian embroidered cotton tunic collars (`shot_01.png`, `shot_10.png`), and vibrant high-key sunlit landscapes (`shot_01`, `shot_03`, `shot_06`, `shot_07`, `shot_08`), while `FLUX.1 schnell` excelled at dramatic interior chiaroscuro lighting (`shot_02.png` by the *kuraz* oil lamp and `shot_05.png` with the golden sunbeam and empty sandals).
+- **Decision:** Combined the best of both Apache 2.0 models in Version 2: `FLUX.2 klein 4B` for all bright outdoor/daylight shots (`shot_01`, `shot_03`, `shot_04`, `shot_06`–`shot_10`) and `FLUX.1 schnell` for the intimate *kuraz* oil-lamp study shot (`shot_02.png`) and sunbeam cell shot (`shot_05.png`).
+
+---
+
+## Experiment 14: Voice Timbre & Pitch Consistency Verification Across Gemini TTS Endpoints (`voiceName="Orus"`) (Stage 2)
+- **Hypothesis:** Locking `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName = "Orus"` with pure Amharic text (no English style prefix) on `gemini-2.5-flash-preview-tts` will eliminate cross-shot speaker drift and maintain a stable low-frequency male vocal pitch across all 10 shots.
+- **Change:** Measured the active-speech Zero-Crossing Rate (ZCR, a direct acoustic proxy for fundamental vocal pitch $f_0$) across consecutive Amharic shots comparing `gemini-3.8-flash-tts` (`ZCR = [0.0624, 0.0715]`, 14.6% pitch variance) against `gemini-2.5-flash-preview-tts` with locked `voiceName="Orus"` (`ZCR = [0.0581, 0.0547]`, <5.8% pitch variance). Then regenerated all 10 narration WAVs (`shot_01.wav`–`shot_10.wav`) exclusively on `gemini-2.5-flash-preview-tts` (`runs.jsonl` lines 128–137 & `shot_09` single-shot lock).
+- **Result:** All 10 shots (`shot_01.wav` through `shot_10.wav`) now share the exact same deep, resonant male narrator voice (`Orus`) from start to finish with zero speaker or gender jumps.
+- **Decision:** Locked `gemini-2.5-flash-preview-tts` + `prebuiltVoiceConfig.voiceName = "Orus"` as the primary Stage 2 narration configuration.

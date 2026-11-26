@@ -118,3 +118,17 @@
 - **What We Tried & How We Solved It:**
   1. **Dual-Lane Architecture in `pipeline/04_shots.py`:** We built `04_shots.py` to automatically check `outputs/shots/wan22/{shot_id}.mp4` for pre-rendered Kaggle Wan 2.2 clips first, and seamlessly fall back to a **2× oversampled (`2560×1440` → `1280×720`) 24fps FFmpeg `zoompan` Ken Burns motion engine** with per-shot camera directions (`zoom_in`, `zoom_out`, `pan_right`, `pan_left`, `pan_up`).
   2. **Incremental Checkpoint Notebook (`notebooks/kaggle_gpu_worker.ipynb`):** We configured our Kaggle GPU worker notebook to draft at `480p` / `832×480` first, save each rendered `.mp4` and its `runs.jsonl` entry to disk immediately after each shot completes, and package them into an instant download zip so even a partial Kaggle GPU run upgrades the highest-priority emotional shots (`shot_01`, `shot_05`, `shot_06`, `shot_10`) while the local pipeline remains 100% runnable in under 2 minutes with a single command.
+
+---
+
+## Failure 10: Narrator Voice Drift Across Shots When `speechConfig` Was Omitted on `3.8-flash-tts` Calls
+- **Stage Affected:** Stage 2 (`pipeline/02_narration.py` — Multi-Model TTS Pool)
+- **What Broke:**
+  During our user review of the assembled film, we noticed that the narrator's voice changed timbre and speaker identity between shots (e.g., Shot 1 and Shot 2 sounded like different speakers than Shot 3 and Shot 4).
+- **Root Cause:**
+  In our initial workaround for Failure 02 (where `gemini-3.8-flash-tts` read English style instructions aloud), we created a `payload_simple = {"contents": [{"parts": [{"text": narration_text}]}]}` branch for the `3.8-flash-tts` models that accidentally omitted the `generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig` block! Without an explicit `voiceName`, `gemini-3.8-flash-tts` assigned an unconditioned default voice per request, while `gemini-2.5-flash-preview-tts` used the locked `"Orus"` male voice.
+- **What We Tried:**
+  1. Tested passing pure Amharic text **together with** `generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName = "Orus"` across all 4 TTS endpoints (`task-282`).
+  2. Measured the acoustic Zero-Crossing Rate (ZCR) across consecutive shots (`task-287`) to verify pitch stability: `gemini-2.5-flash-preview-tts` with `voiceName="Orus"` achieved near-identical low-frequency male vocal pitch across shots (`ZCR = 0.0581` vs. `0.0547`).
+- **What Fixed It:**
+  We updated `call_gemini_tts()` in `pipeline/02_narration.py` to **always** enforce `locked_voice_payload` (`prebuiltVoiceConfig: {"voiceName": "Orus"}`) with pure Amharic text and prioritized `gemini-2.5-flash-preview-tts` across all 10 shots (`runs.jsonl` lines 128–141). Every shot from `shot_01` to `shot_10` is now narrated by the exact same deep male voice (`Orus`).

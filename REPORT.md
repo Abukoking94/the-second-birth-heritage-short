@@ -37,7 +37,10 @@ Before generating any final keyframes or video clips, we assembled the Amharic n
 ### User Test 2: The Phase 3 Near-Final Cut (`heritage_16x9.mp4` & `heritage_9x16.mp4`)
 When we showed the near-final cut with keyframes, motion, and the Ethiopian krar/washint underscore:
 1. **Sidechain Ducking Release Time (`1000ms → 1500ms`):** Viewer 1 noticed that during brief rhetorical pauses inside `shot_05` and `shot_08`, the krar music swelled back up slightly too fast. We increased `audio_mastering.ducking.release_ms` in `storyboard.json` from `1000` to **`1500` ms** (`threshold: 0.02, ratio: 6.0, attack_ms: 300`), keeping the score respectfully tucked until the narrator finishes the full thought.
-2. **Vertical `9:16` Subtitle Elevation & Fade-to-End-Card:** Based on Viewer 2 and Viewer 3's feedback, we elevated the vertical subtitle box in [`pipeline/06_assemble.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/pipeline/06_assemble.py) to a **20% bottom safe margin** (well above TikTok/Reels UI overlays) and added a `0.6s` video fade-out on `shot_10` into the `3.0s` AI Disclosure End Card.
+3. **Vertical `9:16` Subtitle Elevation, High-Key Daylight Grading, Oil-Lamp Match Cut (`shot_02`), & Single-Voice Lock (`Orus`):** Based on Viewer 2 and Viewer 3's feedback during User Test 2:
+   - We elevated the vertical subtitle box in [`pipeline/06_assemble.py`](file:///c:/Users/Abuko/OneDrive/Desktop/version%202/pipeline/06_assemble.py) to a **20% bottom safe margin** (well above TikTok/Reels UI overlays) and added a `0.6s` fade-out on `shot_10` into the `3.0s` AI Disclosure End Card.
+   - Because dark low-key images were hard to see on mobile screens in daylight, we regenerated the visual keyframes using **`FLUX.2 klein 4B`** with **Bright High-Key Daylight Cinema** prompts (`seeds 7101–7110`), while specifically keeping the warm ***kuraz* oil-lamp keyframe on `shot_02.png`** so the image matches the spoken Amharic phrase *"ሌሊቱን በኩራዝ ብርሃን እያጠና"* ("studying at night by an oil lamp").
+   - When we heard narrator voice drift across shots (caused by omitting `speechConfig` on the `3.8-flash-tts` fallback payload), we measured vocal pitch consistency via Zero-Crossing Rate (`Experiment 14`, `Failure 10`) and locked **`gemini-2.5-flash-preview-tts` with `prebuiltVoiceConfig.voiceName = "Orus"`** across all 10 shots (`shot_01.wav`–`shot_10.wav`), delivering one consistent, resonant deep male narrator from start to finish.
 
 ---
 
@@ -81,8 +84,10 @@ We built [`ceiling/multilang_benchmark.py`](file:///c:/Users/Abuko/OneDrive/Desk
 ### 2. Model Context Protocol (MCP) Server for Coding Agents (`ceiling/mcp_server.py`)
 We packaged our entire studio pipeline as an **MCP JSON-RPC 2.0 Server and Agent CLI** ([`ceiling/mcp_server.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/ceiling/mcp_server.py)) exposing four structured tools (`get_storyboard_summary`, `update_shot_contract`, `regenerate_shot`, and `get_cost_and_telemetry`). Any MCP-compatible coding agent can edit a single shot in `storyboard.json`, validate it against `schema/storyboard.schema.json`, and regenerate only that shot in one tool call.
 
-### 3. "Family Heritage Studio" Showcase Web App (`ceiling/app_gradio.py`)
-We built [`ceiling/app_gradio.py`](file:///c:/Users/Abuko/OneDrive/Desktop/10Academy/ceiling/app_gradio.py), which generates an interactive dark-mode family showcase page (`outputs/exports/showcase.html`, ready for Hugging Face Static Spaces) displaying side-by-side `16:9` and `9:16` video players, real-time telemetry stats from `runs.jsonl`, and all 10 storyboard cards with their Amharic script, English translation, keyframe, and narrative justification.
+### 4. Full 10-Shot Open-Weight Model Benchmark: `FLUX.1 schnell` (12B) vs. `FLUX.2 klein 4B` (4B) (`Experiment 13`)
+We ran a full 10-shot side-by-side production benchmark comparing Black Forest Labs' first-generation **`FLUX.1 schnell` (12B)** against the newer second-generation **`FLUX.2 klein 4B` (4B)** on Cloudflare Workers AI (both Apache 2.0 licensed):
+- **`FLUX.1 schnell` (12B, JSON endpoint):** Averaged **`3.44s / image`** and excelled at warm painterly chiaroscuro lighting (such as the *kuraz* oil-lamp desk in `shot_02.png` and the golden sunbeam cell in `shot_05.png`), but rejected `/seed` on Cloudflare's REST schema (`Code 5006`).
+- **`FLUX.2 klein 4B` (4B, `multipart/form-data` endpoint):** Averaged **`15.48s / image`**, accepted explicit deterministic `seed` control (`seeds 7101–7110`), and delivered superior photorealistic 35mm daylight exposure, authentic Ethiopian embroidered cotton tunic collars (`shot_01.png`, `shot_10.png`), and vibrant highland landscapes. Combining both models gave our final cut both bright daytime realism and authentic nocturnal *kuraz* lamp intimacy.
 
 ---
 

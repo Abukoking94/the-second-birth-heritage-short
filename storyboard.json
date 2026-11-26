@@ -6,7 +6,10 @@
   "language": "Amharic",
   "language_code": "am-ET",
   "target_duration_sec": 88.0,
-  "aspect_ratios": ["16:9", "9:16"],
+  "aspect_ratios": [
+    "16:9",
+    "9:16"
+  ],
   "audio_mastering": {
     "target_lufs": -14.0,
     "true_peak_db": -1.0,
@@ -45,7 +48,11 @@
     "bpm": 74,
     "key": "A minor",
     "duration_sec": 91.0,
-    "seeds": [404, 505, 606],
+    "seeds": [
+      404,
+      505,
+      606
+    ],
     "chosen_seed": 505,
     "selection_reason": "Candidate 505 in A-minor Ambassel mode paired a deep meditative begena bass drone with a soulful bowed masinko/cello melody that surged emotionally at Shot 6 (The Second Birth) while leaving crisp mid-range headroom for the Orus Amharic vocal narration."
   },
@@ -71,18 +78,18 @@
     {
       "shot_id": "shot_02",
       "order": 2,
-      "title": "Top Student in the Sunlit Classroom",
+      "title": "Studying by the Kuraz Oil Lamp",
       "shot_type": "Medium close-up",
       "duration_sec": 8.5,
       "reason": "Show his dedication to learning inside a bright sunlit village classroom with golden daylight pouring through wide windows.",
       "use_character_ref": true,
-      "keyframe_prompt": "Bright high-key medium close-up of the 19-year-old Ethiopian student sitting at a wooden desk by a large open window pouring bright golden morning sunlight across his open notebook and textbooks, his face clearly lit with warm sunshine as he writes with a bright focused expression, green trees visible outside the window, centered composition",
+      "keyframe_prompt": "Medium close-up of the young Ethiopian student sitting at a rough wooden table inside a humble room, studying handwritten notes by the warm glow of a single small kuraz oil lamp, focused gentle eyes, centered composition",
       "motion_prompt": "Bright golden sunlight streams through the open window across his notebook as he writes, gentle camera pan right",
       "camera_movement": "Gentle lateral pan",
       "ken_burns_direction": "pan_right",
       "seed": 7102,
       "narration_text": "ሌሊቱን በኩራዝ ብርሃን እያጠና፣ በእውቀት ብቻ የቤተሰቡን ታሪክ ለመቀየር የሚተጋ ንጹህ ወጣት ነበር።",
-      "subtitle_en": "Studying tirelessly day and night,\nhe strove to lift his family through education alone.",
+      "subtitle_en": "Studying late into the night by a tiny oil lamp,\nhe strove to lift his family through education alone.",
       "tts_voice": "Orus",
       "tts_style": "Deep, resonant, warm paternal pride"
     },
